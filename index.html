@@ -305,16 +305,16 @@ function intro0(){
 }
 
 const SL=[
-  {label:'',shape:intro0,pitch:0.15,amp:0.175},
-  {label:'Rosenstrauß · für Ангелочек',shape:bouquet,pitch:0.3,amp:0.175,html:'<h2>Hey Ангелочек ✿</h2><p>Erinnerst du dich an das Körbchen mit den Blumen aus Pfeifenreinigern bei unserem ersten Treffen? Diese hier verwelken genauso nie, nur leuchten sie jetzt für dich.</p>'},
-  {label:'Kirschblüten',shape:cherry,pitch:0.3,amp:0.175,html:'<p>Angefangen hat alles ganz unscheinbar auf Snapchat. Und doch war da von der ersten Nachricht an diese Leichtigkeit, dieses Lachen zwischen den Zeilen. Schon da hat sich etwas ganz Besonderes angekündigt.</p>'},
-  {label:'Lilien',shape:lilies,pitch:0.3,amp:0.175,html:'<p>Die Zeit mit dir vergeht so unglaublich schnell und trotzdem fühlt es sich an, als würden wir uns schon ewig kennen. Dein Lächeln und deine positive Art machen jeden Tag ein bisschen heller.</p>'},
-  {label:'Silvester · 2027',sweep:0.35,shape:year,pitch:0.08,amp:0.175,html:'<p>Auf unser 2027 und auf jeden Moment, den wir gemeinsam erleben dürfen.</p>'},
-  {label:'Herz',sweep:0.7,pulse:0.022,shape:heart,pitch:0.1,amp:0.175,html:'<h2>Ich meine es ernst mit dir ♡</h2><p>Sonst hätte ich dich ja nicht gefragt 😉</p>'},
-  {label:'Du & ich',shape:twoHearts,pitch:0.1,amp:0.175,html:'<h2>Du & ich ♡</h2><p>Zwischen NRW und Brandenburg liegen ein paar hundert Kilometer. Aber zwei Herzen, die zusammengehören, finden immer einen Weg zueinander.</p>'},
-  {label:'Gute Nacht · Discord',shape:moon,pitch:0.1,amp:0.175,html:'<h2>Wenn du mich vermisst ♡</h2><p>Dann schreib mir einfach, ein Lächeln ist nur eine Nachricht entfernt. Und abends auf Discord, wenn wir unsere Stimmen hören, spielt die Entfernung für einen Moment einfach keine Rolle mehr.</p>'},
-  {label:'Rosen · für immer',shape:roses,pitch:0.28,amp:0.175,html:'<h2>Für dich, mein Ангелочек ♡</h2><p>Komm hierher zurück, wann immer du ein Lächeln brauchst.</p>'},
-  {label:'Danke',sweep:0.4,shape:danke,pitch:0.06,amp:0.12,html:'<p>Für deine Zeit, deine Aufmerksamkeit und all die Gespräche, in denen man einfach über alles reden kann. Schön, dass es dich gibt ♡</p><div class="sig">Dein David</div>'}
+  {label:'',shape:intro0,pitch:0.15,amp:0.058},
+  {label:'Rosenstrauß · für Ангелочек',shape:bouquet,pitch:0.3,amp:0.058,html:'<h2>Hey Ангелочек ✿</h2><p>Erinnerst du dich an das Körbchen mit den Blumen aus Pfeifenreinigern bei unserem ersten Treffen? Diese hier verwelken genauso nie, nur leuchten sie jetzt für dich.</p>'},
+  {label:'Kirschblüten',shape:cherry,pitch:0.3,amp:0.058,html:'<p>Angefangen hat alles ganz unscheinbar auf Snapchat. Und doch war da von der ersten Nachricht an diese Leichtigkeit, dieses Lachen zwischen den Zeilen. Schon da hat sich etwas ganz Besonderes angekündigt.</p>'},
+  {label:'Lilien',shape:lilies,pitch:0.3,amp:0.058,html:'<p>Die Zeit mit dir vergeht so unglaublich schnell und trotzdem fühlt es sich an, als würden wir uns schon ewig kennen. Dein Lächeln und deine positive Art machen jeden Tag ein bisschen heller.</p>'},
+  {label:'Silvester · 2027',sweep:0.35,shape:year,pitch:0.08,amp:0.058,html:'<p>Auf unser 2027 und auf jeden Moment, den wir gemeinsam erleben dürfen.</p>'},
+  {label:'Herz',sweep:0.7,pulse:0.022,shape:heart,pitch:0.1,amp:0.058,html:'<h2>Ich meine es ernst mit dir ♡</h2><p>Sonst hätte ich dich ja nicht gefragt 😉</p>'},
+  {label:'Du & ich',shape:twoHearts,pitch:0.1,amp:0.058,html:'<h2>Du & ich ♡</h2><p>Zwischen NRW und Brandenburg liegen ein paar hundert Kilometer. Aber zwei Herzen, die zusammengehören, finden immer einen Weg zueinander.</p>'},
+  {label:'Gute Nacht · Discord',shape:moon,pitch:0.1,amp:0.058,html:'<h2>Wenn du mich vermisst ♡</h2><p>Dann schreib mir einfach, ein Lächeln ist nur eine Nachricht entfernt. Und abends auf Discord, wenn wir unsere Stimmen hören, spielt die Entfernung für einen Moment einfach keine Rolle mehr.</p>'},
+  {label:'Rosen · für immer',shape:roses,pitch:0.28,amp:0.058,html:'<h2>Für dich, mein Ангелочек ♡</h2><p>Komm hierher zurück, wann immer du ein Lächeln brauchst.</p>'},
+  {label:'Danke',sweep:0.4,shape:danke,pitch:0.06,amp:0.04,html:'<p>Für deine Zeit, deine Aufmerksamkeit und all die Gespräche, in denen man einfach über alles reden kann. Schön, dass es dich gibt ♡</p><div class="sig">Dein David</div>'}
 ];
 
 /* ---------- WebGL ---------- */
@@ -385,7 +385,7 @@ function resize(){
   gl.uniform1f(U.uSize,(innerWidth<700?2.25:2.1)*DPR*dist);gl.uniform1f(U.uLift,asp<0.9?0.2:0.12);
 }
 
-const t0=performance.now()/1000;let ty1=0,ty2=0,tp1=0,tp2=0,swK=1,tpS=0,pFrom=0,cur=0,mixT=1,yaw=0.175,pitch=SL[0].pitch,dragY=0,dragP=0,last=performance.now(),started=false,tiltY=0,tiltP=0,tiltAt=-1e9,dr=null;
+const t0=performance.now()/1000;let ty1=0,ty2=0,tp1=0,tp2=0,swK=1,tpS=0,pFrom=0,cur=0,mixT=1,yaw=0.058,pitch=SL[0].pitch,dragY=0,dragP=0,last=performance.now(),started=false,tiltY=0,tiltP=0,tiltAt=-1e9,dr=null;
 bindPair(0,0);
 function go(i){
   if(i<1||i>=SL.length||i===cur)return;
@@ -414,9 +414,9 @@ const GB=[],BB=[],med=a=>[...a].sort((x,y)=>x-y)[a.length>>1],soft=(v,m)=>m*Math
 addEventListener('deviceorientation',e=>{if(e.gamma==null||performance.now()-rrAt<500)return;const b=e.beta==null?45:e.beta;
   GB.push(e.gamma);BB.push(b);if(GB.length>5){GB.shift();BB.shift()}const g=med(GB),bb=med(BB);
   if(g0===null){g0=g;b0=bb}g0+=(g-g0)*0.003;b0+=(bb-b0)*0.003;
-  tiltY=soft((g-g0)/14*0.055,0.055);tiltP=soft((bb-b0)/14*0.055,0.055);tiltAt=performance.now();if(mb){mb.remove();mb=null}});
+  tiltY=soft((g-g0)/14*0.018,0.018);tiltP=soft((bb-b0)/14*0.018,0.018);tiltAt=performance.now();if(mb){mb.remove();mb=null}});
 cv.addEventListener('pointerdown',e=>{dr={x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY,t:performance.now()};cv.setPointerCapture(e.pointerId)});
-cv.addEventListener('pointermove',e=>{if(!dr)return;dragY=cl(dragY+(e.clientX-dr.x)*0.003,-0.175,0.175);dragP=cl(dragP+(e.clientY-dr.y)*0.003,-0.2,0.2);dr.x=e.clientX;dr.y=e.clientY});
+cv.addEventListener('pointermove',e=>{if(!dr)return;dragY=cl(dragY+(e.clientX-dr.x)*0.001,-0.058,0.058);dragP=cl(dragP+(e.clientY-dr.y)*0.003,-0.2,0.2);dr.x=e.clientX;dr.y=e.clientY});
 cv.addEventListener('pointerup',e=>{if(!dr)return;const dx=e.clientX-dr.x0,dy=e.clientY-dr.y0;
   if(started&&performance.now()-dr.t<350&&Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5){if(dx<0)nextB.click();else go(cur-1)}dr=null});
 cv.addEventListener('pointercancel',()=>dr=null);
@@ -432,7 +432,7 @@ function frame(now){
   /* soft spring: follows the hand with a little weight and settles without wobble */
   const ak=1-Math.exp(-dt*0.8);swK+=((tiltOn?0.35:1)-swK)*ak;
   if(!dr){dragY*=1-Math.min(1,dt*0.9);dragP*=1-Math.min(1,dt*0.9)}
-  if(now-rrAt<500){const lk=Math.exp(-dt/1.4),G=0.1*PI/180;AY=(AY+RY*G*dt)*lk;AX=(AX+RX*G*dt)*lk;tiltY=0.052*Math.tanh(AY/0.052);tiltP=0.052*Math.tanh(AX/0.052)}
+  if(now-rrAt<500){const lk=Math.exp(-dt/1.4),G=0.033*PI/180;AY=(AY+RY*G*dt)*lk;AX=(AX+RX*G*dt)*lk;tiltY=0.0175*Math.tanh(AY/0.0175);tiltP=0.0175*Math.tanh(AX/0.0175)}
   spring(SY,(tiltOn?tiltY:0)+dragY,dt);spring(SP,(tiltOn?tiltP:0)+dragP,dt);
   ty2=SY.x;tp2=SP.x;
   yaw=(reduce?0:Math.cos((t-t0)*0.14)*s.amp*swK)+ty2;
