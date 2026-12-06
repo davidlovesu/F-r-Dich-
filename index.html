@@ -73,7 +73,7 @@ const gl=cv.getContext('webgl',{antialias:false,alpha:true,premultipliedAlpha:tr
 const intro=document.getElementById('intro'),ui=document.getElementById('ui'),tx=document.getElementById('tx'),lbl=document.getElementById('lbl');
 const prevB=document.getElementById('prev'),nextB=document.getElementById('next'),dotsEl=document.getElementById('dots');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const PI=Math.PI,N=innerWidth*innerHeight<500000?68000:100000;
+const PI=Math.PI,N=innerWidth*innerHeight<500000?58000:100000;
 let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646};
 const mix=(a,b,t)=>a+(b-a)*t,cl=(v,a,b)=>Math.min(b,Math.max(a,v)),mixc=(a,b,t)=>a.map((v,i)=>mix(v,b[i],t));
 const sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
@@ -379,10 +379,10 @@ gl.clearColor(0,0,0,0);gl.depthFunc(gl.LEQUAL);
 
 let W,H,DPR,dist;
 function resize(){
-  DPR=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);gl.viewport(0,0,cv.width,cv.height);
+  DPR=Math.min(devicePixelRatio||1,innerWidth<700?1.75:2);W=innerWidth;H=innerHeight;cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);gl.viewport(0,0,cv.width,cv.height);
   const asp=W/H,tf=Math.tan(20*PI/180);dist=Math.max(4.6,1.32/(tf*asp));
   const t=1/tf,n=0.1,f=60;gl.uniformMatrix4fv(U.uP,false,new Float32Array([t/asp,0,0,0,0,t,0,0,0,0,(f+n)/(n-f),-1,0,0,2*f*n/(n-f),0]));
-  gl.uniform1f(U.uSize,2.1*DPR*dist);gl.uniform1f(U.uLift,asp<0.9?0.2:0.12);
+  gl.uniform1f(U.uSize,(innerWidth<700?2.25:2.1)*DPR*dist);gl.uniform1f(U.uLift,asp<0.9?0.2:0.12);
 }
 
 const t0=performance.now()/1000;let ty1=0,ty2=0,tp1=0,tp2=0,swK=1,tpS=0,pFrom=0,cur=0,mixT=1,yaw=0.175,pitch=SL[0].pitch,dragY=0,dragP=0,last=performance.now(),started=false,tiltY=0,tiltP=0,tiltAt=-1e9,dr=null;
@@ -399,7 +399,7 @@ dotsEl.innerHTML=SL.slice(1).map(()=>'<i></i>').join('');
 prevB.onclick=()=>go(cur-1);nextB.onclick=()=>go(cur===SL.length-1?1:cur+1);
 addEventListener('keydown',e=>{if(!started)return;if(e.key==='ArrowRight')nextB.click();if(e.key==='ArrowLeft')go(cur-1)});
 let mb=null;
-function askMotion(){try{const D=window.DeviceOrientationEvent;if(D&&typeof D.requestPermission==='function')return D.requestPermission().catch(()=>'denied')}catch(e){}return Promise.resolve('granted')}
+function askMotion(){const ps=[];try{const M=window.DeviceMotionEvent,D=window.DeviceOrientationEvent;if(M&&typeof M.requestPermission==='function')ps.push(M.requestPermission().catch(()=>'denied'));if(D&&typeof D.requestPermission==='function')ps.push(D.requestPermission().catch(()=>'denied'))}catch(e){}return Promise.all(ps)}
 function motionButton(){const D=window.DeviceOrientationEvent;if(!D||typeof D.requestPermission!=='function'||performance.now()-tiltAt<2000||mb)return;mb=document.createElement('button');mb.textContent='✨ Bewegung aktivieren';
   mb.style.cssText="position:fixed;top:max(44px,calc(env(safe-area-inset-top) + 34px));left:50%;transform:translateX(-50%);padding:10px 16px;border-radius:999px;border:1px solid rgba(248,180,218,.45);background:rgba(40,10,32,.75);color:#f8b4da;font:600 14px 'Nunito',system-ui,sans-serif;backdrop-filter:blur(6px);cursor:pointer";
   mb.onclick=()=>{askMotion().then(()=>setTimeout(()=>{if(performance.now()-tiltAt<2000&&mb){mb.remove();mb=null}},800))};document.body.appendChild(mb);setTimeout(()=>{if(mb&&performance.now()-tiltAt<2000){mb.remove();mb=null}},400)}
@@ -408,11 +408,13 @@ function open(){if(started)return;started=true;
   intro.style.opacity=0;setTimeout(()=>intro.remove(),1500);setTimeout(()=>ui.classList.add('on'),1400);go(1)}
 intro.addEventListener('click',open);intro.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')open()});
 let g0=null,b0=null;
+let RX=0,RY=0,rrAt=-1e9,AX=0,AY=0;
+addEventListener('devicemotion',e=>{const r=e.rotationRate;if(!r||r.beta==null||r.gamma==null)return;RX=r.beta;RY=r.gamma;rrAt=performance.now();tiltAt=rrAt;if(mb){mb.remove();mb=null}});
 const GB=[],BB=[],med=a=>[...a].sort((x,y)=>x-y)[a.length>>1],soft=(v,m)=>m*Math.tanh(v/m);
-addEventListener('deviceorientation',e=>{if(e.gamma==null)return;const b=e.beta==null?45:e.beta;
+addEventListener('deviceorientation',e=>{if(e.gamma==null||performance.now()-rrAt<500)return;const b=e.beta==null?45:e.beta;
   GB.push(e.gamma);BB.push(b);if(GB.length>5){GB.shift();BB.shift()}const g=med(GB),bb=med(BB);
   if(g0===null){g0=g;b0=bb}g0+=(g-g0)*0.003;b0+=(bb-b0)*0.003;
-  tiltY=soft((g-g0)/14*0.175,0.175);tiltP=soft((bb-b0)/14*0.1,0.1);tiltAt=performance.now();if(mb){mb.remove();mb=null}});
+  tiltY=soft((g-g0)/14*0.055,0.055);tiltP=soft((bb-b0)/14*0.055,0.055);tiltAt=performance.now();if(mb){mb.remove();mb=null}});
 cv.addEventListener('pointerdown',e=>{dr={x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY,t:performance.now()};cv.setPointerCapture(e.pointerId)});
 cv.addEventListener('pointermove',e=>{if(!dr)return;dragY=cl(dragY+(e.clientX-dr.x)*0.003,-0.175,0.175);dragP=cl(dragP+(e.clientY-dr.y)*0.003,-0.2,0.2);dr.x=e.clientX;dr.y=e.clientY});
 cv.addEventListener('pointerup',e=>{if(!dr)return;const dx=e.clientX-dr.x0,dy=e.clientY-dr.y0;
@@ -430,11 +432,12 @@ function frame(now){
   /* soft spring: follows the hand with a little weight and settles without wobble */
   const ak=1-Math.exp(-dt*0.8);swK+=((tiltOn?0.35:1)-swK)*ak;
   if(!dr){dragY*=1-Math.min(1,dt*0.9);dragP*=1-Math.min(1,dt*0.9)}
+  if(now-rrAt<500){const lk=Math.exp(-dt/1.4),G=0.1*PI/180;AY=(AY+RY*G*dt)*lk;AX=(AX+RX*G*dt)*lk;tiltY=0.052*Math.tanh(AY/0.052);tiltP=0.052*Math.tanh(AX/0.052)}
   spring(SY,(tiltOn?tiltY:0)+dragY,dt);spring(SP,(tiltOn?tiltP:0)+dragP,dt);
   ty2=SY.x;tp2=SP.x;
   yaw=(reduce?0:Math.cos((t-t0)*0.14)*s.amp*swK)+ty2;
-  sky1.style.transform=`translate3d(${(-ty2*90).toFixed(2)}px,${(tp2*90).toFixed(2)}px,0)`;
-  sky2.style.transform=`translate3d(${(-ty2*40).toFixed(2)}px,${(tp2*40).toFixed(2)}px,0)`;
+  sky1.style.transform=`translate3d(${(-ty2*160).toFixed(2)}px,${(tp2*160).toFixed(2)}px,0)`;
+  sky2.style.transform=`translate3d(${(-ty2*70).toFixed(2)}px,${(tp2*70).toFixed(2)}px,0)`;
   {const e=mixT*mixT*(3-2*mixT);pitch=mixT<1?pFrom+(s.pitch-pFrom)*e:pitch+(s.pitch-pitch)*Math.min(1,dt*1.8)}
   tpS=tp2;
   const Y=yaw,P=pitch+tpS,cy=Math.cos(Y),sy=Math.sin(Y),cx=Math.cos(P),sx=Math.sin(P);
