@@ -24,10 +24,16 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:
 #sky i:nth-child(3){width:45vmax;height:45vmax;left:10vw;bottom:-20vmax;background:radial-gradient(circle,#a0306e,transparent 65%);opacity:.35;animation-duration:52s;animation-delay:-25s}
 #sky b{position:absolute;inset:0;background-image:radial-gradient(1.2px 1.2px at 12% 18%,#ffd9ee,transparent),radial-gradient(1px 1px at 72% 12%,#fff,transparent),radial-gradient(1.4px 1.4px at 88% 44%,#ffc2e2,transparent),radial-gradient(1px 1px at 32% 62%,#fff,transparent),radial-gradient(1.2px 1.2px at 55% 30%,#ffe6f4,transparent),radial-gradient(1px 1px at 8% 80%,#ffd0ea,transparent),radial-gradient(1.3px 1.3px at 64% 86%,#fff,transparent),radial-gradient(1px 1px at 92% 74%,#ffe0f0,transparent);background-size:340px 420px;animation:tw 5s ease-in-out infinite alternate;opacity:.7}
 #sky b+b{background-size:260px 310px;background-position:90px 140px;animation-duration:7s;animation-delay:-3s;opacity:.5}
+#sky .aur{position:absolute;left:50%;top:38%;width:130vmax;height:130vmax;margin:-65vmax 0 0 -65vmax;border-radius:50%;
+  background:conic-gradient(from 0deg,rgba(255,90,170,.0),rgba(255,90,170,.28),rgba(150,70,220,.05),rgba(255,140,200,.24),rgba(120,40,160,.0),rgba(255,90,170,.0));
+  filter:blur(70px);opacity:.7;animation:spin 140s linear infinite}
+#sky b.big{background-image:radial-gradient(2px 2px at 20% 40%,#fff,transparent),radial-gradient(2.4px 2.4px at 80% 22%,#ffd6ec,transparent),radial-gradient(2px 2px at 60% 70%,#fff,transparent),radial-gradient(2.2px 2.2px at 35% 85%,#ffc8e6,transparent);background-size:520px 640px;animation:tw 3.4s ease-in-out infinite alternate;opacity:.9;filter:drop-shadow(0 0 3px #ff9fd0)}
+#sky .vig{position:absolute;inset:0;background:radial-gradient(ellipse 85% 75% at 50% 42%,transparent 55%,rgba(5,2,8,.75) 100%)}
+@keyframes spin{to{transform:rotate(360deg)}}
 @keyframes drift{to{transform:translate(8vw,-6vh) scale(1.15)}}
 @keyframes tw{to{opacity:.2}}
 </style>
-<div id="sky"><div id="skyB" class="lay"><i></i><i></i><i></i></div><div id="skyA" class="lay"><b></b><b></b></div></div>
+<div id="sky"><div id="skyB" class="lay"><em class="aur"></em><i></i><i></i><i></i></div><div id="skyA" class="lay"><b></b><b></b><b class="big"></b></div><div class="vig"></div></div>
 <canvas id="c"></canvas>
 
 <style>
@@ -385,7 +391,7 @@ function resize(){
   gl.uniform1f(U.uSize,(innerWidth<700?2.25:2.1)*DPR*dist);gl.uniform1f(U.uLift,asp<0.9?0.2:0.12);
 }
 
-const t0=performance.now()/1000;let ty1=0,ty2=0,tp1=0,tp2=0,swK=1,tpS=0,pFrom=0,cur=0,mixT=1,yaw=0.058,pitch=SL[0].pitch,dragY=0,dragP=0,last=performance.now(),started=false,tiltY=0,tiltP=0,tiltAt=-1e9,dr=null;
+const t0=performance.now()/1000;let ty1=0,ty2=0,tp1=0,tp2=0,swK=1,tpS=0,pFrom=0,cur=0,mixT=1,yaw=0,pitch=SL[0].pitch,dragY=0,dragP=0,last=performance.now(),started=false,tiltY=0,tiltP=0,tiltAt=-1e9,dr=null;
 bindPair(0,0);
 function go(i){
   if(i<1||i>=SL.length||i===cur)return;
@@ -400,23 +406,23 @@ prevB.onclick=()=>go(cur-1);nextB.onclick=()=>go(cur===SL.length-1?1:cur+1);
 addEventListener('keydown',e=>{if(!started)return;if(e.key==='ArrowRight')nextB.click();if(e.key==='ArrowLeft')go(cur-1)});
 let mb=null;
 function askMotion(){const ps=[];try{const M=window.DeviceMotionEvent,D=window.DeviceOrientationEvent;if(M&&typeof M.requestPermission==='function')ps.push(M.requestPermission().catch(()=>'denied'));if(D&&typeof D.requestPermission==='function')ps.push(D.requestPermission().catch(()=>'denied'))}catch(e){}return Promise.all(ps)}
-function motionButton(){const D=window.DeviceOrientationEvent;if(!D||typeof D.requestPermission!=='function'||performance.now()-tiltAt<2000||mb)return;mb=document.createElement('button');mb.textContent='✨ Bewegung aktivieren';
+function motionButton(){const D=window.DeviceOrientationEvent;if(!D||typeof D.requestPermission!=='function'||!('ontouchstart' in window)||performance.now()-tiltAt<2000||mb)return;mb=document.createElement('button');mb.textContent='✨ Bewegung aktivieren';
   mb.style.cssText="position:fixed;top:max(44px,calc(env(safe-area-inset-top) + 34px));left:50%;transform:translateX(-50%);padding:10px 16px;border-radius:999px;border:1px solid rgba(248,180,218,.45);background:rgba(40,10,32,.75);color:#f8b4da;font:600 14px 'Nunito',system-ui,sans-serif;backdrop-filter:blur(6px);cursor:pointer";
   mb.onclick=()=>{askMotion().then(()=>setTimeout(()=>{if(performance.now()-tiltAt<2000&&mb){mb.remove();mb=null}},800))};document.body.appendChild(mb);setTimeout(()=>{if(mb&&performance.now()-tiltAt<2000){mb.remove();mb=null}},400)}
 function open(){if(started)return;started=true;
   askMotion();setTimeout(motionButton,2500);
   intro.style.opacity=0;setTimeout(()=>intro.remove(),1500);setTimeout(()=>ui.classList.add('on'),1400);go(1)}
 intro.addEventListener('click',open);intro.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')open()});
-let g0=null,b0=null;
-let RX=0,RY=0,rrAt=-1e9,AX=0,AY=0;
-addEventListener('devicemotion',e=>{const r=e.rotationRate;if(!r||r.beta==null||r.gamma==null)return;RX=r.beta;RY=r.gamma;rrAt=performance.now();tiltAt=rrAt;if(mb){mb.remove();mb=null}});
-const GB=[],BB=[],med=a=>[...a].sort((x,y)=>x-y)[a.length>>1],soft=(v,m)=>m*Math.tanh(v/m);
-addEventListener('deviceorientation',e=>{if(e.gamma==null||performance.now()-rrAt<500)return;const b=e.beta==null?45:e.beta;
-  GB.push(e.gamma);BB.push(b);if(GB.length>5){GB.shift();BB.shift()}const g=med(GB),bb=med(BB);
-  if(g0===null){g0=g;b0=bb}g0+=(g-g0)*0.003;b0+=(bb-b0)*0.003;
-  tiltY=soft((g-g0)/14*0.018,0.018);tiltP=soft((bb-b0)/14*0.018,0.018);tiltAt=performance.now();if(mb){mb.remove();mb=null}});
+/* motion input, normalised to -1..1. tiltY +: phone turned to the right, tiltP +: phone tilted up.
+   gyroscope rotationRate in all mobile browsers: alpha = around the screen's x axis, beta = around its y axis */
+let RATE=[0,0,0],rrAt=-1e9,AX=0,AY=0;
+addEventListener('devicemotion',e=>{const r=e.rotationRate;if(!r||r.alpha==null||r.beta==null)return;RATE=[r.alpha,r.beta,r.gamma||0];rrAt=performance.now();tiltAt=rrAt;if(mb){mb.remove();mb=null}});
+const soft=v=>Math.tanh(v);
+addEventListener('deviceorientation',e=>{if(e.gamma==null||e.beta==null||performance.now()-rrAt<500)return;const g=e.gamma,b=e.beta;
+  if(g0===null){g0=g;b0=b}g0+=(g-g0)*0.004;b0+=(b-b0)*0.004;
+  tiltY=soft((g-g0)/22);tiltP=soft(-(b-b0)/22);tiltAt=performance.now();if(mb){mb.remove();mb=null}});
 cv.addEventListener('pointerdown',e=>{dr={x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY,t:performance.now()};cv.setPointerCapture(e.pointerId)});
-cv.addEventListener('pointermove',e=>{if(!dr)return;dragY=cl(dragY+(e.clientX-dr.x)*0.001,-0.058,0.058);dragP=cl(dragP+(e.clientY-dr.y)*0.003,-0.2,0.2);dr.x=e.clientX;dr.y=e.clientY});
+cv.addEventListener('pointermove',e=>{if(!dr)return;dragY=cl(dragY+(e.clientX-dr.x)*0.006,-1,1);dragP=cl(dragP-(e.clientY-dr.y)*0.006,-1,1);dr.x=e.clientX;dr.y=e.clientY});
 cv.addEventListener('pointerup',e=>{if(!dr)return;const dx=e.clientX-dr.x0,dy=e.clientY-dr.y0;
   if(started&&performance.now()-dr.t<350&&Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5){if(dx<0)nextB.click();else go(cur-1)}dr=null});
 cv.addEventListener('pointercancel',()=>dr=null);
@@ -432,17 +438,17 @@ function frame(now){
   /* soft spring: follows the hand with a little weight and settles without wobble */
   const ak=1-Math.exp(-dt*0.8);swK+=((tiltOn?0.35:1)-swK)*ak;
   if(!dr){dragY*=1-Math.min(1,dt*0.9);dragP*=1-Math.min(1,dt*0.9)}
-  if(now-rrAt<500){const lk=Math.exp(-dt/1.4),G=0.033*PI/180;AY=(AY+RY*G*dt)*lk;AX=(AX+RX*G*dt)*lk;tiltY=0.0175*Math.tanh(AY/0.0175);tiltP=0.0175*Math.tanh(AX/0.0175)}
+  if(now-rrAt<500){const lk=Math.exp(-dt/1.6);AY=(AY+RATE[1]*dt)*lk;AX=(AX-RATE[0]*dt)*lk;tiltY=soft(AY/22);tiltP=soft(AX/22)}
   spring(SY,(tiltOn?tiltY:0)+dragY,dt);spring(SP,(tiltOn?tiltP:0)+dragP,dt);
   ty2=SY.x;tp2=SP.x;
-  yaw=(reduce?0:Math.cos((t-t0)*0.14)*s.amp*swK)+ty2;
-  sky1.style.transform=`translate3d(${(-ty2*160).toFixed(2)}px,${(tp2*160).toFixed(2)}px,0)`;
-  sky2.style.transform=`translate3d(${(-ty2*70).toFixed(2)}px,${(tp2*70).toFixed(2)}px,0)`;
+  yaw=-ty2*0.06;
+  sky1.style.transform=`translate3d(${(ty2*32).toFixed(2)}px,${(-tp2*32).toFixed(2)}px,0)`;
+  sky2.style.transform=`translate3d(${(ty2*14).toFixed(2)}px,${(-tp2*14).toFixed(2)}px,0)`;
   {const e=mixT*mixT*(3-2*mixT);pitch=mixT<1?pFrom+(s.pitch-pFrom)*e:pitch+(s.pitch-pitch)*Math.min(1,dt*1.8)}
-  tpS=tp2;
+  tpS=-tp2*0.06;
   const Y=yaw,P=pitch+tpS,cy=Math.cos(Y),sy=Math.sin(Y),cx=Math.cos(P),sx=Math.sin(P);
   const R=mul([1,0,0,0,0,cx,sx,0,0,-sx,cx,0,0,0,0,1],[cy,0,-sy,0,0,1,0,0,sy,0,cy,0,0,0,0,1]);
-  const MV=mul([1,0,0,0,0,1,0,0,0,0,1,0,-ty2*0.35,0.05+tpS*0.35,-dist,1],R);
+  const MV=mul([1,0,0,0,0,1,0,0,0,0,1,0,ty2*0.2,0.05+tp2*0.2,-dist,1],R);
   gl.uniformMatrix4fv(U.uMV,false,MV);gl.uniformMatrix3fv(U.uNM,false,new Float32Array([R[0],R[1],R[2],R[4],R[5],R[6],R[8],R[9],R[10]]));
   gl.uniform1f(U.uMix,mixT);gl.uniform1f(U.uT,t);gl.uniform1f(U.uSweep,s.sweep||0);gl.uniform1f(U.uPulse,reduce?0:(s.pulse||0));
   gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
