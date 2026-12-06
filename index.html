@@ -384,7 +384,7 @@ function resize(){
   gl.uniform1f(U.uSize,2.1*DPR*dist);gl.uniform1f(U.uLift,asp<0.9?0.2:0.12);
 }
 
-const t0=performance.now()/1000;let pFrom=0,cur=0,mixT=1,yaw=0.175,pitch=SL[0].pitch,dragY=0,dragP=0,last=performance.now(),started=false,tiltY=0,tiltP=0,tiltAt=-1e9,dr=null;
+const t0=performance.now()/1000;let tpS=0,pFrom=0,cur=0,mixT=1,yaw=0.175,pitch=SL[0].pitch,dragY=0,dragP=0,last=performance.now(),started=false,tiltY=0,tiltP=0,tiltAt=-1e9,dr=null;
 bindPair(0,0);
 function go(i){
   if(i<1||i>=SL.length||i===cur)return;
@@ -401,8 +401,9 @@ function open(){if(started)return;started=true;
   try{const D=window.DeviceOrientationEvent;if(D&&typeof D.requestPermission==='function')D.requestPermission().catch(()=>{})}catch(e){}
   intro.style.opacity=0;setTimeout(()=>intro.remove(),1500);setTimeout(()=>ui.classList.add('on'),1400);go(1)}
 intro.addEventListener('click',open);intro.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')open()});
-let g0=null;
-addEventListener('deviceorientation',e=>{if(e.gamma==null)return;if(g0===null)g0=e.gamma;g0+=(e.gamma-g0)*0.01;tiltY=cl((e.gamma-g0)/25*0.175,-0.175,0.175);tiltAt=performance.now()});
+let g0=null,b0=null;
+addEventListener('deviceorientation',e=>{if(e.gamma==null)return;const b=e.beta==null?45:e.beta;if(g0===null){g0=e.gamma;b0=b}
+  g0+=(e.gamma-g0)*0.01;b0+=(b-b0)*0.01;tiltY=cl((e.gamma-g0)/25*0.175,-0.175,0.175);tiltP=cl((b-b0)/25*0.1,-0.1,0.1);tiltAt=performance.now()});
 cv.addEventListener('pointerdown',e=>{dr={x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY,t:performance.now()};cv.setPointerCapture(e.pointerId)});
 cv.addEventListener('pointermove',e=>{if(!dr)return;dragY=cl(dragY+(e.clientX-dr.x)*0.003,-0.175,0.175);dragP=cl(dragP+(e.clientY-dr.y)*0.003,-0.2,0.2);dr.x=e.clientX;dr.y=e.clientY});
 cv.addEventListener('pointerup',e=>{if(!dr)return;const dx=e.clientX-dr.x0,dy=e.clientY-dr.y0;
@@ -419,9 +420,10 @@ function frame(now){
   yaw+=(tg-yaw)*Math.min(1,dt*1.5);
   if(!dr){dragY*=1-Math.min(1,dt*0.9);dragP*=1-Math.min(1,dt*0.9)}
   {const e=mixT*mixT*(3-2*mixT);pitch=mixT<1?pFrom+(s.pitch-pFrom)*e:pitch+(s.pitch-pitch)*Math.min(1,dt*1.8)}
-  const Y=yaw+dragY,P=pitch+dragP,cy=Math.cos(Y),sy=Math.sin(Y),cx=Math.cos(P),sx=Math.sin(P);
+  tpS+=((tiltOn?tiltP:0)-tpS)*Math.min(1,dt*1.5);
+  const Y=yaw+dragY,P=pitch+dragP+tpS,cy=Math.cos(Y),sy=Math.sin(Y),cx=Math.cos(P),sx=Math.sin(P);
   const R=mul([1,0,0,0,0,cx,sx,0,0,-sx,cx,0,0,0,0,1],[cy,0,-sy,0,0,1,0,0,sy,0,cy,0,0,0,0,1]);
-  const MV=mul([1,0,0,0,0,1,0,0,0,0,1,0,-(Y-tg*0)*0.2*(tiltOn?1:0),0.05,-dist,1],R);
+  const MV=mul([1,0,0,0,0,1,0,0,0,0,1,0,-(Y-tg*0)*0.2*(tiltOn?1:0),0.05+tpS*0.25,-dist,1],R);
   gl.uniformMatrix4fv(U.uMV,false,MV);gl.uniformMatrix3fv(U.uNM,false,new Float32Array([R[0],R[1],R[2],R[4],R[5],R[6],R[8],R[9],R[10]]));
   gl.uniform1f(U.uMix,mixT);gl.uniform1f(U.uT,t);gl.uniform1f(U.uSweep,s.sweep||0);gl.uniform1f(U.uPulse,reduce?0:(s.pulse||0));
   gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
