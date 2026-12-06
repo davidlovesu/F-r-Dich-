@@ -72,7 +72,7 @@ const gl=cv.getContext('webgl',{antialias:false,alpha:true,premultipliedAlpha:tr
 const intro=document.getElementById('intro'),ui=document.getElementById('ui'),tx=document.getElementById('tx'),lbl=document.getElementById('lbl');
 const prevB=document.getElementById('prev'),nextB=document.getElementById('next'),dotsEl=document.getElementById('dots');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const PI=Math.PI,N=innerWidth*innerHeight<500000?80000:100000;
+const PI=Math.PI,N=innerWidth*innerHeight<500000?68000:100000;
 let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646};
 const mix=(a,b,t)=>a+(b-a)*t,cl=(v,a,b)=>Math.min(b,Math.max(a,v)),mixc=(a,b,t)=>a.map((v,i)=>mix(v,b[i],t));
 const sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
@@ -347,7 +347,7 @@ void main(){
   vec4 mv=uMV*vec4(p,1.0);
   gl_Position=uP*mv;gl_Position.y+=uLift*gl_Position.w;
   float sz=uSize*(0.8+0.35*fract(rn*13.7))/(-mv.z);
-  if(uGlow>0.5){if(fract(rn*3.1)>0.28)gl_Position=vec4(3.0,3.0,3.0,1.0);sz*=3.2;c*=0.06*(1.0-0.9*s)*(n.z>0.995?0.45:1.0);}
+  if(uGlow>0.5){sz*=3.2;c*=0.06*(1.0-0.9*s)*(n.z>0.995?0.45:1.0);}
   vC=c;gl_PointSize=sz;
 }`;
 const fs=`precision mediump float;varying vec3 vC;uniform float uPts,uGF;
@@ -384,7 +384,7 @@ function resize(){
   gl.uniform1f(U.uSize,2.1*DPR*dist);gl.uniform1f(U.uLift,asp<0.9?0.2:0.12);
 }
 
-const t0=performance.now()/1000;let tpS=0,pFrom=0,cur=0,mixT=1,yaw=0.175,pitch=SL[0].pitch,dragY=0,dragP=0,last=performance.now(),started=false,tiltY=0,tiltP=0,tiltAt=-1e9,dr=null;
+const t0=performance.now()/1000;let ty1=0,ty2=0,tp1=0,tp2=0,swK=1,tpS=0,pFrom=0,cur=0,mixT=1,yaw=0.175,pitch=SL[0].pitch,dragY=0,dragP=0,last=performance.now(),started=false,tiltY=0,tiltP=0,tiltAt=-1e9,dr=null;
 bindPair(0,0);
 function go(i){
   if(i<1||i>=SL.length||i===cur)return;
@@ -399,7 +399,7 @@ prevB.onclick=()=>go(cur-1);nextB.onclick=()=>go(cur===SL.length-1?1:cur+1);
 addEventListener('keydown',e=>{if(!started)return;if(e.key==='ArrowRight')nextB.click();if(e.key==='ArrowLeft')go(cur-1)});
 let mb=null;
 function askMotion(){try{const D=window.DeviceOrientationEvent;if(D&&typeof D.requestPermission==='function')return D.requestPermission().catch(()=>'denied')}catch(e){}return Promise.resolve('granted')}
-function motionButton(){if(performance.now()-tiltAt<2000||mb)return;mb=document.createElement('button');mb.textContent='✨ Bewegung aktivieren';
+function motionButton(){const D=window.DeviceOrientationEvent;if(!D||typeof D.requestPermission!=='function'||performance.now()-tiltAt<2000||mb)return;mb=document.createElement('button');mb.textContent='✨ Bewegung aktivieren';
   mb.style.cssText="position:fixed;top:max(44px,calc(env(safe-area-inset-top) + 34px));left:50%;transform:translateX(-50%);padding:10px 16px;border-radius:999px;border:1px solid rgba(248,180,218,.45);background:rgba(40,10,32,.75);color:#f8b4da;font:600 14px 'Nunito',system-ui,sans-serif;backdrop-filter:blur(6px);cursor:pointer";
   mb.onclick=()=>{askMotion().then(()=>setTimeout(()=>{if(performance.now()-tiltAt<2000&&mb){mb.remove();mb=null}},800))};document.body.appendChild(mb);setTimeout(()=>{if(mb&&performance.now()-tiltAt<2000){mb.remove();mb=null}},400)}
 function open(){if(started)return;started=true;
@@ -408,7 +408,7 @@ function open(){if(started)return;started=true;
 intro.addEventListener('click',open);intro.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')open()});
 let g0=null,b0=null;
 addEventListener('deviceorientation',e=>{if(e.gamma==null)return;const b=e.beta==null?45:e.beta;if(g0===null){g0=e.gamma;b0=b}
-  g0+=(e.gamma-g0)*0.004;b0+=(b-b0)*0.004;tiltY=cl((e.gamma-g0)/15*0.175,-0.175,0.175);tiltP=cl((b-b0)/15*0.1,-0.1,0.1);tiltAt=performance.now();if(mb)mb.remove()});
+  g0+=(e.gamma-g0)*0.004;b0+=(b-b0)*0.004;const ny=cl((e.gamma-g0)/15*0.175,-0.175,0.175),np=cl((b-b0)/15*0.1,-0.1,0.1);if(Math.abs(ny-tiltY)>0.002)tiltY=ny;if(Math.abs(np-tiltP)>0.002)tiltP=np;tiltAt=performance.now();if(mb)mb.remove()});
 cv.addEventListener('pointerdown',e=>{dr={x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY,t:performance.now()};cv.setPointerCapture(e.pointerId)});
 cv.addEventListener('pointermove',e=>{if(!dr)return;dragY=cl(dragY+(e.clientX-dr.x)*0.003,-0.175,0.175);dragP=cl(dragP+(e.clientY-dr.y)*0.003,-0.2,0.2);dr.x=e.clientX;dr.y=e.clientY});
 cv.addEventListener('pointerup',e=>{if(!dr)return;const dx=e.clientX-dr.x0,dy=e.clientY-dr.y0;
@@ -421,24 +421,28 @@ function frame(now){
   const dt=Math.min(0.05,(now-last)/1000),t=now/1000;last=now;
   if(mixT<1)mixT=Math.min(1,mixT+dt/3.4);
   const s=SL[cur],tiltOn=now-tiltAt<1500;
-  const tg=(reduce?0:Math.cos((t-t0)*0.14)*s.amp*(tiltOn?0.6:1))+(tiltOn?tiltY:0);
-  yaw+=(tg-yaw)*Math.min(1,dt*(tiltOn?4:1.5));
+  /* two cascaded low-pass filters: silky motion even with a noisy sensor or a dropped frame */
+  const a=1-Math.exp(-dt*5),ak=1-Math.exp(-dt*0.8);
+  ty1+=((tiltOn?tiltY:0)-ty1)*a;ty2+=(ty1-ty2)*a;tp1+=((tiltOn?tiltP:0)-tp1)*a;tp2+=(tp1-tp2)*a;
+  swK+=((tiltOn?0.6:1)-swK)*ak;
+  const tg=(reduce?0:Math.cos((t-t0)*0.14)*s.amp*swK)+ty2;
+  yaw=tg;
   if(!dr){dragY*=1-Math.min(1,dt*0.9);dragP*=1-Math.min(1,dt*0.9)}
   {const e=mixT*mixT*(3-2*mixT);pitch=mixT<1?pFrom+(s.pitch-pFrom)*e:pitch+(s.pitch-pitch)*Math.min(1,dt*1.8)}
-  tpS+=((tiltOn?tiltP:0)-tpS)*Math.min(1,dt*4);
+  tpS=tp2;
   const Y=yaw+dragY,P=pitch+dragP+tpS,cy=Math.cos(Y),sy=Math.sin(Y),cx=Math.cos(P),sx=Math.sin(P);
   const R=mul([1,0,0,0,0,cx,sx,0,0,-sx,cx,0,0,0,0,1],[cy,0,-sy,0,0,1,0,0,sy,0,cy,0,0,0,0,1]);
-  const MV=mul([1,0,0,0,0,1,0,0,0,0,1,0,-(Y-tg*0)*0.2*(tiltOn?1:0),0.05+tpS*0.25,-dist,1],R);
+  const MV=mul([1,0,0,0,0,1,0,0,0,0,1,0,-ty2*0.25,0.05+tpS*0.25,-dist,1],R);
   gl.uniformMatrix4fv(U.uMV,false,MV);gl.uniformMatrix3fv(U.uNM,false,new Float32Array([R[0],R[1],R[2],R[4],R[5],R[6],R[8],R[9],R[10]]));
   gl.uniform1f(U.uMix,mixT);gl.uniform1f(U.uT,t);gl.uniform1f(U.uSweep,s.sweep||0);gl.uniform1f(U.uPulse,reduce?0:(s.pulse||0));
   gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
   gl.enable(gl.DEPTH_TEST);gl.depthMask(true);gl.disable(gl.BLEND);
   gl.uniform1f(U.uPts,1);gl.uniform1f(U.uGlow,0);gl.uniform1f(U.uGF,0);
-  const draw=(mode,v)=>ext?ext.drawArraysInstancedANGLE(mode,0,v,N):gl.drawArrays(gl.POINTS,0,N);
+  const draw=(mode,v,n=N)=>ext?ext.drawArraysInstancedANGLE(mode,0,v,n):gl.drawArrays(gl.POINTS,0,n);
   draw(gl.POINTS,1);
   if(ext&&mixT<1){gl.uniform1f(U.uPts,0);draw(gl.LINES,2);gl.uniform1f(U.uPts,1)}
   gl.depthMask(false);gl.disable(gl.DEPTH_TEST);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);gl.uniform1f(U.uGlow,1);gl.uniform1f(U.uGF,1);
-  draw(gl.POINTS,1);
+  draw(gl.POINTS,1,Math.floor(N*0.28));
   requestAnimationFrame(frame);
 }
 addEventListener('resize',resize);resize();
