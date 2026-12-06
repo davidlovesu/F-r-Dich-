@@ -397,13 +397,18 @@ function go(i){
 dotsEl.innerHTML=SL.slice(1).map(()=>'<i></i>').join('');
 prevB.onclick=()=>go(cur-1);nextB.onclick=()=>go(cur===SL.length-1?1:cur+1);
 addEventListener('keydown',e=>{if(!started)return;if(e.key==='ArrowRight')nextB.click();if(e.key==='ArrowLeft')go(cur-1)});
+let mb=null;
+function askMotion(){try{const D=window.DeviceOrientationEvent;if(D&&typeof D.requestPermission==='function')return D.requestPermission().catch(()=>'denied')}catch(e){}return Promise.resolve('granted')}
+function motionButton(){if(performance.now()-tiltAt<2000||mb)return;mb=document.createElement('button');mb.textContent='✨ Bewegung aktivieren';
+  mb.style.cssText="position:fixed;top:max(44px,calc(env(safe-area-inset-top) + 34px));left:50%;transform:translateX(-50%);padding:10px 16px;border-radius:999px;border:1px solid rgba(248,180,218,.45);background:rgba(40,10,32,.75);color:#f8b4da;font:600 14px 'Nunito',system-ui,sans-serif;backdrop-filter:blur(6px);cursor:pointer";
+  mb.onclick=()=>{askMotion().then(()=>setTimeout(()=>{if(performance.now()-tiltAt<2000&&mb){mb.remove();mb=null}},800))};document.body.appendChild(mb);setTimeout(()=>{if(mb&&performance.now()-tiltAt<2000){mb.remove();mb=null}},400)}
 function open(){if(started)return;started=true;
-  try{const D=window.DeviceOrientationEvent;if(D&&typeof D.requestPermission==='function')D.requestPermission().catch(()=>{})}catch(e){}
+  askMotion();setTimeout(motionButton,2500);
   intro.style.opacity=0;setTimeout(()=>intro.remove(),1500);setTimeout(()=>ui.classList.add('on'),1400);go(1)}
 intro.addEventListener('click',open);intro.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')open()});
 let g0=null,b0=null;
 addEventListener('deviceorientation',e=>{if(e.gamma==null)return;const b=e.beta==null?45:e.beta;if(g0===null){g0=e.gamma;b0=b}
-  g0+=(e.gamma-g0)*0.01;b0+=(b-b0)*0.01;tiltY=cl((e.gamma-g0)/25*0.175,-0.175,0.175);tiltP=cl((b-b0)/25*0.1,-0.1,0.1);tiltAt=performance.now()});
+  g0+=(e.gamma-g0)*0.004;b0+=(b-b0)*0.004;tiltY=cl((e.gamma-g0)/15*0.175,-0.175,0.175);tiltP=cl((b-b0)/15*0.1,-0.1,0.1);tiltAt=performance.now();if(mb)mb.remove()});
 cv.addEventListener('pointerdown',e=>{dr={x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY,t:performance.now()};cv.setPointerCapture(e.pointerId)});
 cv.addEventListener('pointermove',e=>{if(!dr)return;dragY=cl(dragY+(e.clientX-dr.x)*0.003,-0.175,0.175);dragP=cl(dragP+(e.clientY-dr.y)*0.003,-0.2,0.2);dr.x=e.clientX;dr.y=e.clientY});
 cv.addEventListener('pointerup',e=>{if(!dr)return;const dx=e.clientX-dr.x0,dy=e.clientY-dr.y0;
@@ -417,10 +422,10 @@ function frame(now){
   if(mixT<1)mixT=Math.min(1,mixT+dt/3.4);
   const s=SL[cur],tiltOn=now-tiltAt<1500;
   const tg=(reduce?0:Math.cos((t-t0)*0.14)*s.amp*(tiltOn?0.6:1))+(tiltOn?tiltY:0);
-  yaw+=(tg-yaw)*Math.min(1,dt*1.5);
+  yaw+=(tg-yaw)*Math.min(1,dt*(tiltOn?4:1.5));
   if(!dr){dragY*=1-Math.min(1,dt*0.9);dragP*=1-Math.min(1,dt*0.9)}
   {const e=mixT*mixT*(3-2*mixT);pitch=mixT<1?pFrom+(s.pitch-pFrom)*e:pitch+(s.pitch-pitch)*Math.min(1,dt*1.8)}
-  tpS+=((tiltOn?tiltP:0)-tpS)*Math.min(1,dt*1.5);
+  tpS+=((tiltOn?tiltP:0)-tpS)*Math.min(1,dt*4);
   const Y=yaw+dragY,P=pitch+dragP+tpS,cy=Math.cos(Y),sy=Math.sin(Y),cx=Math.cos(P),sx=Math.sin(P);
   const R=mul([1,0,0,0,0,cx,sx,0,0,-sx,cx,0,0,0,0,1],[cy,0,-sy,0,0,1,0,0,sy,0,cy,0,0,0,0,1]);
   const MV=mul([1,0,0,0,0,1,0,0,0,0,1,0,-(Y-tg*0)*0.2*(tiltOn?1:0),0.05+tpS*0.25,-dist,1],R);
