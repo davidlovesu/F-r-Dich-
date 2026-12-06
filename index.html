@@ -17,6 +17,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:
 </style></head><body>
 <style>
 #sky{position:fixed;inset:0;overflow:hidden;pointer-events:none}
+#sky .lay{position:absolute;inset:-60px;will-change:transform}
 #sky i{position:absolute;border-radius:50%;filter:blur(50px);opacity:.55;animation:drift 38s ease-in-out infinite alternate}
 #sky i:nth-child(1){width:60vmax;height:60vmax;left:-20vmax;top:-10vmax;background:radial-gradient(circle,#7a1d5c,transparent 65%)}
 #sky i:nth-child(2){width:50vmax;height:50vmax;right:-18vmax;top:25vh;background:radial-gradient(circle,#4a1a6e,transparent 65%);animation-duration:46s;animation-delay:-12s}
@@ -26,7 +27,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:
 @keyframes drift{to{transform:translate(8vw,-6vh) scale(1.15)}}
 @keyframes tw{to{opacity:.2}}
 </style>
-<div id="sky"><i></i><i></i><i></i><b></b><b></b></div>
+<div id="sky"><div id="skyB" class="lay"><i></i><i></i><i></i></div><div id="skyA" class="lay"><b></b><b></b></div></div>
 <canvas id="c"></canvas>
 
 <style>
@@ -407,8 +408,11 @@ function open(){if(started)return;started=true;
   intro.style.opacity=0;setTimeout(()=>intro.remove(),1500);setTimeout(()=>ui.classList.add('on'),1400);go(1)}
 intro.addEventListener('click',open);intro.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')open()});
 let g0=null,b0=null;
-addEventListener('deviceorientation',e=>{if(e.gamma==null)return;const b=e.beta==null?45:e.beta;if(g0===null){g0=e.gamma;b0=b}
-  g0+=(e.gamma-g0)*0.004;b0+=(b-b0)*0.004;const ny=cl((e.gamma-g0)/15*0.175,-0.175,0.175),np=cl((b-b0)/15*0.1,-0.1,0.1);if(Math.abs(ny-tiltY)>0.002)tiltY=ny;if(Math.abs(np-tiltP)>0.002)tiltP=np;tiltAt=performance.now();if(mb)mb.remove()});
+const GB=[],BB=[],med=a=>[...a].sort((x,y)=>x-y)[a.length>>1],soft=(v,m)=>m*Math.tanh(v/m);
+addEventListener('deviceorientation',e=>{if(e.gamma==null)return;const b=e.beta==null?45:e.beta;
+  GB.push(e.gamma);BB.push(b);if(GB.length>5){GB.shift();BB.shift()}const g=med(GB),bb=med(BB);
+  if(g0===null){g0=g;b0=bb}g0+=(g-g0)*0.003;b0+=(bb-b0)*0.003;
+  tiltY=soft((g-g0)/14*0.175,0.175);tiltP=soft((bb-b0)/14*0.1,0.1);tiltAt=performance.now();if(mb){mb.remove();mb=null}});
 cv.addEventListener('pointerdown',e=>{dr={x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY,t:performance.now()};cv.setPointerCapture(e.pointerId)});
 cv.addEventListener('pointermove',e=>{if(!dr)return;dragY=cl(dragY+(e.clientX-dr.x)*0.003,-0.175,0.175);dragP=cl(dragP+(e.clientY-dr.y)*0.003,-0.2,0.2);dr.x=e.clientX;dr.y=e.clientY});
 cv.addEventListener('pointerup',e=>{if(!dr)return;const dx=e.clientX-dr.x0,dy=e.clientY-dr.y0;
@@ -417,22 +421,25 @@ cv.addEventListener('pointercancel',()=>dr=null);
 
 function mul(a,b){const o=new Float32Array(16);for(let c=0;c<4;c++)for(let r=0;r<4;r++){let s=0;for(let k=0;k<4;k++)s+=a[k*4+r]*b[c*4+k];o[c*4+r]=s}return o}
 
+const SY={x:0,v:0},SP={x:0,v:0},sky1=document.getElementById('skyA'),sky2=document.getElementById('skyB');
+function spring(o,target,dt){const k=34,c=2*Math.sqrt(k)*0.9,n=Math.max(1,Math.ceil(dt/0.008)),h=dt/n;for(let i=0;i<n;i++){o.v+=(-k*(o.x-target)-c*o.v)*h;o.x+=o.v*h}}
 function frame(now){
   const dt=Math.min(0.05,(now-last)/1000),t=now/1000;last=now;
   if(mixT<1)mixT=Math.min(1,mixT+dt/3.4);
   const s=SL[cur],tiltOn=now-tiltAt<1500;
-  /* two cascaded low-pass filters: silky motion even with a noisy sensor or a dropped frame */
-  const a=1-Math.exp(-dt*5),ak=1-Math.exp(-dt*0.8);
-  ty1+=((tiltOn?tiltY:0)-ty1)*a;ty2+=(ty1-ty2)*a;tp1+=((tiltOn?tiltP:0)-tp1)*a;tp2+=(tp1-tp2)*a;
-  swK+=((tiltOn?0.6:1)-swK)*ak;
-  const tg=(reduce?0:Math.cos((t-t0)*0.14)*s.amp*swK)+ty2;
-  yaw=tg;
+  /* soft spring: follows the hand with a little weight and settles without wobble */
+  const ak=1-Math.exp(-dt*0.8);swK+=((tiltOn?0.35:1)-swK)*ak;
   if(!dr){dragY*=1-Math.min(1,dt*0.9);dragP*=1-Math.min(1,dt*0.9)}
+  spring(SY,(tiltOn?tiltY:0)+dragY,dt);spring(SP,(tiltOn?tiltP:0)+dragP,dt);
+  ty2=SY.x;tp2=SP.x;
+  yaw=(reduce?0:Math.cos((t-t0)*0.14)*s.amp*swK)+ty2;
+  sky1.style.transform=`translate3d(${(-ty2*90).toFixed(2)}px,${(tp2*90).toFixed(2)}px,0)`;
+  sky2.style.transform=`translate3d(${(-ty2*40).toFixed(2)}px,${(tp2*40).toFixed(2)}px,0)`;
   {const e=mixT*mixT*(3-2*mixT);pitch=mixT<1?pFrom+(s.pitch-pFrom)*e:pitch+(s.pitch-pitch)*Math.min(1,dt*1.8)}
   tpS=tp2;
-  const Y=yaw+dragY,P=pitch+dragP+tpS,cy=Math.cos(Y),sy=Math.sin(Y),cx=Math.cos(P),sx=Math.sin(P);
+  const Y=yaw,P=pitch+tpS,cy=Math.cos(Y),sy=Math.sin(Y),cx=Math.cos(P),sx=Math.sin(P);
   const R=mul([1,0,0,0,0,cx,sx,0,0,-sx,cx,0,0,0,0,1],[cy,0,-sy,0,0,1,0,0,sy,0,cy,0,0,0,0,1]);
-  const MV=mul([1,0,0,0,0,1,0,0,0,0,1,0,-ty2*0.25,0.05+tpS*0.25,-dist,1],R);
+  const MV=mul([1,0,0,0,0,1,0,0,0,0,1,0,-ty2*0.35,0.05+tpS*0.35,-dist,1],R);
   gl.uniformMatrix4fv(U.uMV,false,MV);gl.uniformMatrix3fv(U.uNM,false,new Float32Array([R[0],R[1],R[2],R[4],R[5],R[6],R[8],R[9],R[10]]));
   gl.uniform1f(U.uMix,mixT);gl.uniform1f(U.uT,t);gl.uniform1f(U.uSweep,s.sweep||0);gl.uniform1f(U.uPulse,reduce?0:(s.pulse||0));
   gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
