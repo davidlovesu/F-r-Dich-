@@ -12,23 +12,24 @@
    LAYOUT: scene fills the screen; a quiet label on top, message and controls at the foot */
 :root{color-scheme:dark;--pink:#f8b4da;--soft:#f3e8f1;--mute:#a294ad}
 html,body{margin:0;height:100%;overflow:hidden;-webkit-tap-highlight-color:transparent;background:radial-gradient(ellipse 90% 70% at 50% 36%,#2b0e24 0%,#14070f 48%,#07040a 100%) fixed #07040a}
-canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+canvas{position:fixed;top:0;right:0;bottom:0;left:0;width:100%;height:100%;display:block;touch-action:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){#intro p,#intro .nm{-webkit-clip-path:none!important;clip-path:none!important}#intro small{opacity:1!important}}
 </style></head><body>
 <style>
-#sky{position:fixed;inset:0;overflow:hidden;pointer-events:none}
-#sky .lay{position:absolute;inset:-60px;will-change:transform}
+#sky{position:fixed;top:0;right:0;bottom:0;left:0;overflow:hidden;pointer-events:none}
+#sky .lay{position:absolute;top:-60px;right:-60px;bottom:-60px;left:-60px;will-change:transform}
 #sky i{position:absolute;border-radius:50%;filter:blur(50px);opacity:.55;animation:drift 38s ease-in-out infinite alternate}
 #sky i:nth-child(1){width:60vmax;height:60vmax;left:-20vmax;top:-10vmax;background:radial-gradient(circle,#7a1d5c,transparent 65%)}
 #sky i:nth-child(2){width:50vmax;height:50vmax;right:-18vmax;top:25vh;background:radial-gradient(circle,#4a1a6e,transparent 65%);animation-duration:46s;animation-delay:-12s}
 #sky i:nth-child(3){width:45vmax;height:45vmax;left:10vw;bottom:-20vmax;background:radial-gradient(circle,#a0306e,transparent 65%);opacity:.35;animation-duration:52s;animation-delay:-25s}
-#sky b{position:absolute;inset:0;background-image:radial-gradient(1.2px 1.2px at 12% 18%,#ffd9ee,transparent),radial-gradient(1px 1px at 72% 12%,#fff,transparent),radial-gradient(1.4px 1.4px at 88% 44%,#ffc2e2,transparent),radial-gradient(1px 1px at 32% 62%,#fff,transparent),radial-gradient(1.2px 1.2px at 55% 30%,#ffe6f4,transparent),radial-gradient(1px 1px at 8% 80%,#ffd0ea,transparent),radial-gradient(1.3px 1.3px at 64% 86%,#fff,transparent),radial-gradient(1px 1px at 92% 74%,#ffe0f0,transparent);background-size:340px 420px;animation:tw 5s ease-in-out infinite alternate;opacity:.7}
+#sky b{position:absolute;top:0;right:0;bottom:0;left:0;background-image:radial-gradient(1.2px 1.2px at 12% 18%,#ffd9ee,transparent),radial-gradient(1px 1px at 72% 12%,#fff,transparent),radial-gradient(1.4px 1.4px at 88% 44%,#ffc2e2,transparent),radial-gradient(1px 1px at 32% 62%,#fff,transparent),radial-gradient(1.2px 1.2px at 55% 30%,#ffe6f4,transparent),radial-gradient(1px 1px at 8% 80%,#ffd0ea,transparent),radial-gradient(1.3px 1.3px at 64% 86%,#fff,transparent),radial-gradient(1px 1px at 92% 74%,#ffe0f0,transparent);background-size:340px 420px;animation:tw 5s ease-in-out infinite alternate;opacity:.7}
 #sky b+b{background-size:260px 310px;background-position:90px 140px;animation-duration:7s;animation-delay:-3s;opacity:.5}
 #sky .aur{position:absolute;left:50%;top:38%;width:130vmax;height:130vmax;margin:-65vmax 0 0 -65vmax;border-radius:50%;
   background:conic-gradient(from 0deg,rgba(255,90,170,.0),rgba(255,90,170,.28),rgba(150,70,220,.05),rgba(255,140,200,.24),rgba(120,40,160,.0),rgba(255,90,170,.0));
   filter:blur(70px);opacity:.7;animation:spin 140s linear infinite}
 #sky b.big{background-image:radial-gradient(2px 2px at 20% 40%,#fff,transparent),radial-gradient(2.4px 2.4px at 80% 22%,#ffd6ec,transparent),radial-gradient(2px 2px at 60% 70%,#fff,transparent),radial-gradient(2.2px 2.2px at 35% 85%,#ffc8e6,transparent);background-size:520px 640px;animation:tw 3.4s ease-in-out infinite alternate;opacity:.9;filter:drop-shadow(0 0 3px #ff9fd0)}
-#sky .vig{position:absolute;inset:0;background:radial-gradient(ellipse 85% 75% at 50% 42%,transparent 55%,rgba(5,2,8,.75) 100%)}
+#sky .vig{position:absolute;top:0;right:0;bottom:0;left:0;background:radial-gradient(ellipse 85% 75% at 50% 42%,transparent 55%,rgba(5,2,8,.75) 100%)}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes drift{to{transform:translate(8vw,-6vh) scale(1.15)}}
 @keyframes tw{to{opacity:.2}}
@@ -39,6 +40,8 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:
 <style>
 #lbl{position:fixed;top:max(18px,env(safe-area-inset-top));left:0;right:0;text-align:center;font:600 11px/1 'Nunito',system-ui,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#9b8fa6;pointer-events:none;transition:opacity .7s}
 #lbl.out{opacity:0}
+.spk{position:fixed;z-index:5;pointer-events:none;color:#ffc2e2;font-size:13px;text-shadow:0 0 8px #ff6fb5;transform:translate(-50%,-50%);animation:spk 1.1s cubic-bezier(.15,.7,.3,1) forwards}
+@keyframes spk{0%{opacity:1;transform:translate(-50%,-50%) scale(.4)}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy) + 26px)) scale(1) rotate(40deg)}}
 </style>
 <div id="lbl"></div>
 
@@ -47,16 +50,20 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:
 #ui.on{opacity:1}
 #tx{max-width:28em;margin:0 auto;min-height:7em;display:flex;flex-direction:column;justify-content:flex-end;transition:opacity .6s,transform .6s,filter .6s}
 #tx.out{opacity:0;transform:translateY(10px);filter:blur(4px)}
+#tx .w{display:inline-block;opacity:0;transform:translateY(9px);filter:blur(7px);animation:wIn .9s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes wIn{to{opacity:1;transform:none;filter:blur(0)}}
 #tx h2{margin:0 0 6px;font:700 clamp(36px,9.5vw,48px)/1 'Caveat',cursive;color:var(--pink);text-shadow:0 0 18px rgba(255,110,180,.45)}
 #tx p{margin:0 0 8px;font:400 clamp(16px,4.3vw,18px)/1.55 'Nunito',system-ui,sans-serif;text-wrap:balance}
 #tx .sig{margin-top:6px;font:700 clamp(32px,8.5vw,40px)/1 'Caveat',cursive;color:var(--pink);text-shadow:0 0 18px rgba(255,110,180,.45)}
-#nav{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:16px}
+#nav{display:flex;align-items:center;justify-content:center;margin-top:16px}
+#nav>*{margin:0 9px}
 #nav button{width:46px;height:46px;border-radius:50%;border:1px solid rgba(248,180,218,.35);background:rgba(255,255,255,.05);color:var(--pink);font:22px/1 system-ui;cursor:pointer}
 #nav button:disabled{opacity:.25}
 #nav button:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
-#dots{display:flex;gap:8px}
-#dots i{width:7px;height:7px;border-radius:50%;background:#3b3045;transition:background .4s,transform .4s}
-#dots i.on{background:var(--pink);transform:scale(1.3)}
+#dots{display:flex}
+#dots i{margin:0 3.5px}
+#dots i{font:normal 11px/1 system-ui;color:#4a3a55;transition:color .5s,transform .5s,text-shadow .5s}
+#dots i.on{color:var(--pink);transform:scale(1.45);text-shadow:0 0 8px rgba(255,120,190,.9)}
 #hint{margin-top:10px;font:13px/1.3 'Nunito',system-ui,sans-serif;color:var(--mute)}
 </style>
 <div id="ui"><div id="tx"></div>
@@ -64,11 +71,14 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:
 <div id="hint">wischen · Handy kippen · mit dem Finger drehen</div></div>
 
 <style>
-#intro{position:fixed;inset:0;display:grid;place-items:center;text-align:center;background:radial-gradient(circle at 50% 46%,rgba(255,120,185,.38),rgba(170,30,110,.22) 40%,rgba(30,6,24,.5) 78%,rgba(7,4,10,.8));cursor:pointer;transition:opacity 1.4s}
-#intro p{margin:0;font:700 clamp(52px,14vw,74px)/1 'Caveat',cursive;color:#fff;text-shadow:0 0 22px rgba(255,120,190,.95),0 0 64px rgba(255,70,160,.6)}
-#intro .nm{display:block;margin-top:10px;font:500 clamp(28px,7.5vw,38px)/1 'Caveat',cursive;color:#ffd0e8;text-shadow:0 0 16px rgba(255,110,180,.8)}
+#intro{position:fixed;top:0;right:0;bottom:0;left:0;display:-webkit-flex;display:flex;align-items:center;justify-content:center;text-align:center;background:radial-gradient(circle at 50% 46%,rgba(255,120,185,.38),rgba(170,30,110,.22) 40%,rgba(30,6,24,.5) 78%,rgba(7,4,10,.8));cursor:pointer;transition:opacity 1.4s}
+#intro p{margin:0;-webkit-clip-path:inset(-20% 100% -20% 0);clip-path:inset(-20% 100% -20% 0);animation:write 1.8s .3s cubic-bezier(.5,0,.3,1) forwards;font:700 clamp(52px,14vw,74px)/1 'Caveat',cursive;color:#fff;text-shadow:0 0 22px rgba(255,120,190,.95),0 0 64px rgba(255,70,160,.6)}
+#intro .nm{-webkit-clip-path:inset(-20% 100% -20% 0);clip-path:inset(-20% 100% -20% 0);animation:write 1.4s 1.7s cubic-bezier(.5,0,.3,1) forwards;display:block;margin-top:10px;font:500 clamp(28px,7.5vw,38px)/1 'Caveat',cursive;color:#ffd0e8;text-shadow:0 0 16px rgba(255,110,180,.8)}
 #intro small{display:block;margin-top:18px;font:15px/1.4 'Nunito',system-ui,sans-serif;color:#ffd9ec;animation:pulse 2.2s ease-in-out infinite}
 @keyframes pulse{50%{opacity:.35}}
+@keyframes write{to{-webkit-clip-path:inset(-20% -5% -20% 0);clip-path:inset(-20% -5% -20% 0)}}
+#intro small{opacity:0;animation:fadeIn 1s 3s forwards,pulse 2.2s 4s ease-in-out infinite}
+@keyframes fadeIn{to{opacity:1}}
 </style>
 <div id="intro" role="button" tabindex="0"><div><p>Für dich ♡</p><b class="nm">mein Ангелочек</b><small>tippen zum Öffnen</small></div></div>
 
@@ -312,15 +322,15 @@ function intro0(){
 
 const SL=[
   {label:'',shape:intro0,pitch:0.15,amp:0.058},
-  {label:'Rosenstrauß · für Ангелочек',shape:bouquet,pitch:0.3,amp:0.058,html:'<h2>Hey Ангелочек ✿</h2><p>Erinnerst du dich an das Körbchen mit den Blumen aus Pfeifenreinigern bei unserem ersten Treffen? Diese hier verwelken genauso nie, nur leuchten sie jetzt für dich.</p>'},
+  {label:'Rosenstrauß · für Ангелочек',shape:bouquet,pitch:0.3,amp:0.058,html:'<h2>Hey Ангелочек ✿</h2><p>Anders als echte Blumen verwelken diese hier nie. Sie strahlen für dich, jeden Tag und sogar im Dunkeln.</p>'},
   {label:'Kirschblüten',shape:cherry,pitch:0.3,amp:0.058,html:'<p>Angefangen hat alles ganz unscheinbar auf Snapchat. Und doch war da von der ersten Nachricht an diese Leichtigkeit, dieses Lachen zwischen den Zeilen. Schon da hat sich etwas ganz Besonderes angekündigt.</p>'},
   {label:'Lilien',shape:lilies,pitch:0.3,amp:0.058,html:'<p>Die Zeit mit dir vergeht so unglaublich schnell und trotzdem fühlt es sich an, als würden wir uns schon ewig kennen. Dein Lächeln und deine positive Art machen jeden Tag ein bisschen heller.</p>'},
-  {label:'Silvester · 2027',sweep:0.35,shape:year,pitch:0.08,amp:0.058,html:'<p>Auf unser 2027 und auf jeden Moment, den wir gemeinsam erleben dürfen.</p>'},
-  {label:'Herz',sweep:0.7,pulse:0.022,shape:heart,pitch:0.1,amp:0.058,html:'<h2>Ich meine es ernst mit dir ♡</h2><p>Sonst hätte ich dich ja nicht gefragt 😉</p>'},
-  {label:'Du & ich',shape:twoHearts,pitch:0.1,amp:0.058,html:'<h2>Du & ich ♡</h2><p>Zwischen NRW und Brandenburg liegen ein paar hundert Kilometer. Aber zwei Herzen, die zusammengehören, finden immer einen Weg zueinander.</p>'},
-  {label:'Gute Nacht · Discord',shape:moon,pitch:0.1,amp:0.058,html:'<h2>Wenn du mich vermisst ♡</h2><p>Dann schreib mir einfach, ein Lächeln ist nur eine Nachricht entfernt. Und abends auf Discord, wenn wir unsere Stimmen hören, spielt die Entfernung für einen Moment einfach keine Rolle mehr.</p>'},
-  {label:'Rosen · für immer',shape:roses,pitch:0.28,amp:0.058,html:'<h2>Für dich, mein Ангелочек ♡</h2><p>Komm hierher zurück, wann immer du ein Lächeln brauchst.</p>'},
-  {label:'Danke',sweep:0.4,shape:danke,pitch:0.06,amp:0.04,html:'<p>Für deine Zeit, deine Aufmerksamkeit und all die Gespräche, in denen man einfach über alles reden kann. Schön, dass es dich gibt ♡</p><div class="sig">Dein David</div>'}
+  {label:'Silvester · 2027',tr:2,sweep:0.35,shape:year,pitch:0.08,amp:0.058,html:'<p>Auf unser 2027 und auf jeden Moment, den wir gemeinsam erleben dürfen.</p>'},
+  {label:'Herz',tr:2,sweep:0.7,pulse:0.022,shape:heart,pitch:0.1,amp:0.058,html:'<h2>Ich meine es ernst mit dir ♡</h2><p>Sonst hätte ich dich ja nicht gefragt 😉</p>'},
+  {label:'Du & ich',tr:2,shape:twoHearts,pitch:0.1,amp:0.058,html:'<h2>Du & ich ♡</h2><p>Zwischen NRW und Brandenburg liegen ein paar hundert Kilometer. Aber zwei Herzen, die zusammengehören, finden immer einen Weg zueinander.</p>'},
+  {label:'Gute Nacht · Discord',tr:2,shape:moon,pitch:0.1,amp:0.058,html:'<h2>Wenn du mich vermisst ♡</h2><p>Dann schreib mir einfach, ein Lächeln ist nur eine Nachricht entfernt. Und abends auf Discord, wenn wir unsere Stimmen hören, spielt die Entfernung für einen Moment einfach keine Rolle mehr.</p>'},
+  {label:'Rosen · für immer',tr:2,shape:roses,pitch:0.28,amp:0.058,html:'<h2>Für dich, mein Ангелочек ♡</h2><p>Komm hierher zurück, wann immer du ein Lächeln brauchst.</p>'},
+  {label:'Danke',tr:2,sweep:0.4,shape:danke,pitch:0.06,amp:0.04,html:'<p>Für deine Zeit, deine Aufmerksamkeit und all die Gespräche, in denen man einfach über alles reden kann. Schön, dass es dich gibt ♡</p><div class="sig">Dein David</div>'}
 ];
 
 /* ---------- WebGL ---------- */
@@ -328,17 +338,50 @@ if(!gl){ui.classList.add('on');intro.remove();tx.innerHTML=SL.slice(1).map(s=>s.
 else{
 const ext=gl.getExtension('ANGLE_instanced_arrays');
 const vs=`attribute vec3 pA,pB,cA,cB,nA,nB;attribute float rn,en;
-uniform mat4 uP,uMV;uniform mat3 uNM;uniform vec3 uL;uniform float uMix,uT,uSize,uLift,uGlow,uSweep,uPulse;varying vec3 vC;
+uniform mat4 uP,uMV;uniform mat3 uNM;uniform vec3 uL;uniform float uMix,uT,uSize,uLift,uGlow,uSweep,uPulse,uStyle;varying vec3 vC;
 vec3 bez(vec3 a,vec3 c,vec3 b,float t){float s=1.0-t;return s*s*a+2.0*s*t*c+t*t*b;}
 void main(){
-  /* gather into a glowing bud, then bloom into the next picture starts moving right away */
-  float d=rn*0.14+clamp((pB.y+2.0)*0.05,0.0,0.16);
-  float m=smoothstep(d,d+0.6,uMix);m=m*m*(3.0-2.0*m);
-  float an=rn*6.2832+uMix*2.5;
-  vec3 C=pB*0.16+vec3(0.0,0.25,0.0)+vec3(cos(an),0.6*sin(an*1.7),sin(an))*0.32*fract(rn*2.37);
-  vec3 p=bez(pA,C,pB,m);
-  float ln=step(0.82,fract(rn*5.37));
-  if(en>0.5)p=bez(pA,C,pB,max(m-0.045*ln,0.0));
+  float h1=fract(sin(rn*127.1)*43758.5453),h2=fract(sin(rn*311.7)*43758.5453),h3=fract(sin(rn*74.7)*43758.5453);
+  float vis=1.0,m=0.0,k=0.0,life=0.0,tint=0.18;vec3 p=pA;
+  if(uMix>=1.0){p=pB;m=1.0;}
+  else if(uStyle<1.5){
+    /* flowers: the old picture lets go petal by petal, the new one grows from the stem up and opens.
+       style 1 goes slower and finer, so every single petal can be followed on its way */
+    float fine=uStyle,cell=mix(0.2,0.13,fine);
+    vec3 pv=floor(pA/cell)*cell+cell*0.5;float q1=fract(sin(dot(pv,vec3(12.9898,78.233,37.719)))*43758.5453),q2=fract(q1*97.13),q3=fract(q1*41.71);
+    vec3 pw=floor(pB/cell)*cell+cell*0.5;float w1=fract(sin(dot(pw,vec3(39.346,11.135,83.155)))*43758.5453);
+    float gh=clamp((pB.y+1.9)/3.3,0.0,1.0);
+    float f0=q1*mix(0.3,0.42,fine)+h1*0.02,fl=mix(0.34,0.3,fine);
+    float g0=mix(0.34+gh*0.4+h2*0.06,0.4+gh*0.26+w1*0.24,fine),gl=mix(0.22,0.2,fine);
+    float fall=clamp((uMix-f0)/fl,0.0,1.0),grow=clamp((uMix-g0)/gl,0.0,1.0);k=grow;
+    if(grow>0.0){
+      float e=1.0-pow(1.0-grow,3.0);
+      if(fine>0.5){
+        /* each petal unfolds around its own base */
+        float an=(1.0-e)*1.4,ca=cos(an),sa=sin(an);vec3 ax=normalize(vec3(w1-0.5,0.6,fract(w1*13.7)-0.5)),v=(pB-pw)*mix(0.2,1.0,e);
+        v=v*ca+cross(ax,v)*sa+ax*dot(ax,v)*(1.0-ca);p=pw+v-vec3(0.0,(1.0-e)*0.35,0.0);
+      }else{
+        vec3 bud=vec3(pB.x*0.12,pB.y-0.3-0.25*h3,pB.z*0.12);
+        p=mix(bud,pB,e)+vec3(sin(h1*40.0),0.0,cos(h1*40.0))*0.06*sin(3.14159*e);
+      }
+      vis=smoothstep(0.0,0.35,grow);m=1.0;life=1.0-grow;
+    }else if(fall>0.0){
+      float t=fall*fall,an=fall*mix(2.5+q2*4.0,4.0+q2*6.0,fine),ca=cos(an),sa=sin(an);
+      vec3 ax=normalize(vec3(q1,q2,q3)-0.5+vec3(0.001)),v=pA-pv;
+      v=v*ca+cross(ax,v)*sa+ax*dot(ax,v)*(1.0-ca);
+      float sway=mix(0.32,0.5,fine);
+      p=pv+v+vec3(sin(fall*mix(4.0,7.0,fine)+q2*30.0)*sway*fall+fall*0.35,-t*2.7,cos(fall*3.0+q3*30.0)*0.25*fall);
+      vis=1.0-smoothstep(0.55,1.0,fall);
+    }else if(uMix>f0)vis=0.0;
+    if(uMix>=f0+fl&&grow<=0.0)vis=0.0;
+  }else{
+    /* simple and calm: gather into a glowing bud, then build up into the next picture, a few points trailing light */
+    float d=rn*0.14+clamp((pB.y+2.0)*0.05,0.0,0.16),ln=step(0.82,fract(rn*5.37));
+    m=smoothstep(d,d+0.6,uMix-(en>0.5?0.045*ln:0.0));m=m*m*(3.0-2.0*m);k=m;
+    float an=rn*6.2832+uMix*2.5;
+    vec3 C=pB*0.16+vec3(0.0,0.25,0.0)+vec3(cos(an),0.6*sin(an*1.7),sin(an))*0.32*fract(rn*2.37);
+    p=bez(pA,C,pB,m);tint=0.2;
+  }
   float bt=pow(max(0.0,sin(uT*2.6)),10.0)+0.55*pow(max(0.0,sin(uT*2.6-0.55)),10.0);
   p=vec3(0.0,0.22,0.0)+(p-vec3(0.0,0.22,0.0))*(1.0+uPulse*bt*m);
   p+=0.005*vec3(sin(uT*1.4+rn*40.0),cos(uT*1.1+rn*70.0),sin(uT*0.9+rn*20.0));
@@ -349,12 +392,13 @@ void main(){
     c=c*(0.3+0.85*dif)*sh+spec*0.22+rim*vec3(1.0,0.5,0.78)*0.22;
   }else c*=0.9+0.25*sin(uT*3.0+rn*300.0);
   if(uSweep>0.0){float q=p.x+p.y*0.45;c*=1.0+0.55*smoothstep(uSweep,0.0,abs(q-(mod(uT*0.8,6.0)-3.0)))*m;}
-  float s=sin(3.14159*m);
-  if(en>0.5)c*=0.45;
+  float s=sin(3.14159*k);
+  c=mix(c,vec3(1.0,0.38,0.66),s*tint)+vec3(1.0,0.5,0.8)*life*life*0.9;
+  if(en>0.5)c*=0.5;
   vec4 mv=uMV*vec4(p,1.0);
   gl_Position=uP*mv;gl_Position.y+=uLift*gl_Position.w;
-  float sz=uSize*(0.8+0.35*fract(rn*13.7))/(-mv.z);
-  if(uGlow>0.5){sz*=3.2;c*=0.06*(1.0-0.9*s)*(n.z>0.995?0.45:1.0);}
+  float sz=uSize*(0.8+0.35*fract(rn*13.7))*vis/(-mv.z);if(vis<0.01)gl_Position=vec4(3.0,3.0,3.0,1.0);
+  if(uGlow>0.5){sz*=3.2;c*=0.06*(1.0-0.45*s)*(n.z>0.995?0.45:1.0);}
   vC=c;gl_PointSize=sz;
 }`;
 const fs=`precision mediump float;varying vec3 vC;uniform float uPts,uGF;
@@ -368,7 +412,7 @@ const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShade
 const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);gl.useProgram(pr);
 const at=n=>gl.getAttribLocation(pr,n),un=n=>gl.getUniformLocation(pr,n);
 const L={pA:at('pA'),pB:at('pB'),cA:at('cA'),cB:at('cB'),nA:at('nA'),nB:at('nB'),rn:at('rn'),en:at('en')};
-const U={};['uP','uMV','uNM','uL','uMix','uT','uSize','uLift','uGlow','uGF','uPts','uSweep','uPulse'].forEach(k=>U[k]=un(k));
+const U={};['uP','uMV','uNM','uL','uMix','uT','uSize','uLift','uGlow','uGF','uPts','uSweep','uPulse','uStyle'].forEach(k=>U[k]=un(k));
 const div=(l,d)=>{if(ext&&l>=0)ext.vertexAttribDivisorANGLE(l,d)};
 const rb=gl.createBuffer(),rr=new Float32Array(N);for(let i=0;i<N;i++)rr[i]=rnd();
 gl.bindBuffer(gl.ARRAY_BUFFER,rb);gl.bufferData(gl.ARRAY_BUFFER,rr,gl.STATIC_DRAW);gl.enableVertexAttribArray(L.rn);gl.vertexAttribPointer(L.rn,1,gl.FLOAT,false,0,0);div(L.rn,1);
@@ -393,15 +437,17 @@ function resize(){
 
 const t0=performance.now()/1000;let ty1=0,ty2=0,tp1=0,tp2=0,swK=1,tpS=0,pFrom=0,cur=0,mixT=1,yaw=0,pitch=SL[0].pitch,dragY=0,dragP=0,last=performance.now(),started=false,tiltY=0,tiltP=0,tiltAt=-1e9,dr=null;
 bindPair(0,0);
+function words(el){let k=0;const walk=n=>{for(const c of [...n.childNodes]){if(c.nodeType===3){const f=document.createDocumentFragment();
+  c.textContent.split(/(\s+)/).forEach(w=>{if(!w)return;if(/^\s+$/.test(w)){f.append(w);return}const sp=document.createElement('span');sp.className='w';sp.textContent=w;sp.style.animationDelay=(k++*55)+'ms';f.append(sp)});c.parentNode.replaceChild(f,c)}else walk(c)}};walk(el)}
 function go(i){
   if(i<1||i>=SL.length||i===cur)return;
   const from=cur;pFrom=pitch;cur=i;mixT=reduce?1:0;bindPair(from,cur);
   tx.classList.add('out');lbl.classList.add('out');
-  setTimeout(()=>{tx.innerHTML=SL[cur].html;lbl.textContent=SL[cur].label;tx.classList.remove('out');lbl.classList.remove('out')},reduce?0:1300);
+  setTimeout(()=>{tx.innerHTML=SL[cur].html;if(!reduce)words(tx);lbl.textContent=SL[cur].label;tx.classList.remove('out');lbl.classList.remove('out')},reduce?0:1800);
   prevB.disabled=cur<=1;nextB.textContent=cur===SL.length-1?'↺':'›';nextB.setAttribute('aria-label',cur===SL.length-1?'Nochmal ansehen':'Weiter');
   [...dotsEl.children].forEach((d,k)=>d.classList.toggle('on',k===cur-1));
 }
-dotsEl.innerHTML=SL.slice(1).map(()=>'<i></i>').join('');
+dotsEl.innerHTML=SL.slice(1).map(()=>'<i>♥</i>').join('');
 prevB.onclick=()=>go(cur-1);nextB.onclick=()=>go(cur===SL.length-1?1:cur+1);
 addEventListener('keydown',e=>{if(!started)return;if(e.key==='ArrowRight')nextB.click();if(e.key==='ArrowLeft')go(cur-1)});
 let mb=null;
@@ -423,9 +469,12 @@ addEventListener('deviceorientation',e=>{if(e.gamma==null||e.beta==null||perform
   tiltY=soft((g-g0)/22);tiltP=soft(-(b-b0)/22);tiltAt=performance.now();if(mb){mb.remove();mb=null}});
 cv.addEventListener('pointerdown',e=>{dr={x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY,t:performance.now()};cv.setPointerCapture(e.pointerId)});
 cv.addEventListener('pointermove',e=>{if(!dr)return;dragY=cl(dragY+(e.clientX-dr.x)*0.006,-1,1);dragP=cl(dragP-(e.clientY-dr.y)*0.006,-1,1);dr.x=e.clientX;dr.y=e.clientY});
-cv.addEventListener('pointerup',e=>{if(!dr)return;const dx=e.clientX-dr.x0,dy=e.clientY-dr.y0;
+cv.addEventListener('pointerup',e=>{if(!dr)return;const dx=e.clientX-dr.x0,dy=e.clientY-dr.y0;if(started&&Math.hypot(dx,dy)<8)burst(e.clientX,e.clientY);
   if(started&&performance.now()-dr.t<350&&Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5){if(dx<0)nextB.click();else go(cur-1)}dr=null});
 cv.addEventListener('pointercancel',()=>dr=null);
+function burst(x,y){if(reduce)return;for(let k=0;k<11;k++){const e=document.createElement('span'),a=k/11*2*PI+Math.random()*0.5,r=38+Math.random()*42;
+  e.className='spk';e.textContent=k%3?'✦':'♥';e.style.left=x+'px';e.style.top=y+'px';e.style.setProperty('--dx',Math.cos(a)*r+'px');e.style.setProperty('--dy',Math.sin(a)*r-18+'px');
+  e.style.animationDelay=Math.random()*80+'ms';document.body.appendChild(e);setTimeout(()=>e.remove(),1300)}}
 
 function mul(a,b){const o=new Float32Array(16);for(let c=0;c<4;c++)for(let r=0;r<4;r++){let s=0;for(let k=0;k<4;k++)s+=a[k*4+r]*b[c*4+k];o[c*4+r]=s}return o}
 
@@ -433,7 +482,7 @@ const SY={x:0,v:0},SP={x:0,v:0},sky1=document.getElementById('skyA'),sky2=docume
 function spring(o,target,dt){const k=34,c=2*Math.sqrt(k)*0.9,n=Math.max(1,Math.ceil(dt/0.008)),h=dt/n;for(let i=0;i<n;i++){o.v+=(-k*(o.x-target)-c*o.v)*h;o.x+=o.v*h}}
 function frame(now){
   const dt=Math.min(0.05,(now-last)/1000),t=now/1000;last=now;
-  if(mixT<1)mixT=Math.min(1,mixT+dt/3.4);
+  if(mixT<1)mixT=Math.min(1,mixT+dt/((SL[cur].tr||0)===2?3.4:4.2));
   const s=SL[cur],tiltOn=now-tiltAt<1500;
   /* soft spring: follows the hand with a little weight and settles without wobble */
   const ak=1-Math.exp(-dt*0.8);swK+=((tiltOn?0.35:1)-swK)*ak;
@@ -450,19 +499,21 @@ function frame(now){
   const R=mul([1,0,0,0,0,cx,sx,0,0,-sx,cx,0,0,0,0,1],[cy,0,-sy,0,0,1,0,0,sy,0,cy,0,0,0,0,1]);
   const MV=mul([1,0,0,0,0,1,0,0,0,0,1,0,ty2*0.2,0.05+tp2*0.2,-dist,1],R);
   gl.uniformMatrix4fv(U.uMV,false,MV);gl.uniformMatrix3fv(U.uNM,false,new Float32Array([R[0],R[1],R[2],R[4],R[5],R[6],R[8],R[9],R[10]]));
-  gl.uniform1f(U.uMix,mixT);gl.uniform1f(U.uT,t);gl.uniform1f(U.uSweep,s.sweep||0);gl.uniform1f(U.uPulse,reduce?0:(s.pulse||0));
+  gl.uniform1f(U.uMix,mixT);gl.uniform1f(U.uT,t);gl.uniform1f(U.uSweep,s.sweep||0);gl.uniform1f(U.uStyle,s.tr||0);gl.uniform1f(U.uPulse,reduce?0:(s.pulse||0));
   gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
   gl.enable(gl.DEPTH_TEST);gl.depthMask(true);gl.disable(gl.BLEND);
   gl.uniform1f(U.uPts,1);gl.uniform1f(U.uGlow,0);gl.uniform1f(U.uGF,0);
   const draw=(mode,v,n=N)=>ext?ext.drawArraysInstancedANGLE(mode,0,v,n):gl.drawArrays(gl.POINTS,0,n);
   draw(gl.POINTS,1);
-  if(ext&&mixT<1){gl.uniform1f(U.uPts,0);draw(gl.LINES,2);gl.uniform1f(U.uPts,1)}
+  if(ext&&mixT<1&&(s.tr||0)===2){gl.uniform1f(U.uPts,0);draw(gl.LINES,2);gl.uniform1f(U.uPts,1)}
   gl.depthMask(false);gl.disable(gl.DEPTH_TEST);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);gl.uniform1f(U.uGlow,1);gl.uniform1f(U.uGF,1);
   draw(gl.POINTS,1,Math.floor(N*0.28));
   requestAnimationFrame(frame);
 }
 addEventListener('resize',resize);resize();
-(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>setTimeout(()=>{for(let i=1;i<SL.length;i++)getBuf(i)},30));
+/* build the pictures one by one in quiet moments, so nothing stutters while she watches */
+let pre=1;function preload(){if(pre>=SL.length)return;if(mixT<1){setTimeout(preload,300);return}getBuf(pre++);setTimeout(preload,220)}
+(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>setTimeout(preload,600));
 requestAnimationFrame(frame);
 }
 }
