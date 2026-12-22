@@ -39,7 +39,7 @@ canvas{position:fixed;top:0;right:0;bottom:0;left:0;width:100%;height:100%;displ
 #vid{position:fixed;top:-9%;left:-9%;width:118%;height:118%;pointer-events:none;will-change:transform}
 #vid .deck{position:absolute;top:0;left:0;width:100%;height:100%;background:#000;transition:opacity 1.1s ease,transform 1.4s ease,filter 1.1s ease}
 #vid .deck.gone{opacity:0;transform:scale(1.04);filter:blur(6px)}
-#vid video{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:contain;object-position:50% 38%;background:transparent}
+#vid video{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:contain;object-position:50% 38%;background:transparent;transform:translateY(var(--dy,0px)) scale(var(--s,1));transform-origin:50% 30%;-webkit-mask-image:linear-gradient(to bottom,transparent 0,rgba(0,0,0,.5) 9%,#000 20%,#000 90%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,rgba(0,0,0,.5) 9%,#000 20%,#000 90%,transparent 100%)}
 #vid video.loop{opacity:0}
 #c{transition:opacity 1.1s ease}
 #c.hide{opacity:0}
@@ -365,9 +365,9 @@ function intro0(){
 
 const SL=[
   {label:'',shape:intro0,pitch:0.15,amp:0.058},
-  {label:'Rosenstrauß',video:'strauss',shape:empty,pitch:0.3,amp:0.058,html:'<h2>Hey Ангелочек</h2><p>Ich weiß, du hast keine Lieblingsblumen. Aber du liebst Pink, also bekommst du die hier von mir. Und die verwelken nie, sie strahlen für dich, sogar im Dunkeln.</p>'},
-  {label:'Kirschblüten',video:'kirsch',shape:empty,pitch:0.3,amp:0.058,html:'<p>Angefangen hat alles ganz unscheinbar auf Snapchat. Doch schon ab der ersten Nachricht war da diese Leichtigkeit beim Schreiben. Und das Lachen zwischen den Zeilen.</p>'},
-  {label:'Lilien',video:'lilien',shape:empty,pitch:0.3,amp:0.058,html:'<p>Die Zeit mit dir vergeht so unglaublich schnell und trotzdem fühlt es sich an, als würden wir uns schon ewig kennen. Dein Lächeln und deine positive Art machen jeden Tag ein bisschen heller.</p>'},
+  {label:'Rosenstrauß',video:'strauss',fit:['6.5vh',0.9],shape:empty,pitch:0.3,amp:0.058,html:'<h2>Hey Ангелочек</h2><p>Ich weiß, du hast keine Lieblingsblumen. Aber du liebst Pink, also bekommst du die hier von mir. Und die verwelken nie, sie strahlen für dich, sogar im Dunkeln.</p>'},
+  {label:'Kirschblüten',video:'kirsch',fit:['9vh',0.84],shape:empty,pitch:0.3,amp:0.058,html:'<p>Angefangen hat alles ganz unscheinbar auf Snapchat. Doch schon ab der ersten Nachricht war da diese Leichtigkeit beim Schreiben. Und das Lachen zwischen den Zeilen.</p>'},
+  {label:'Lilien',video:'lilien',fit:['9vh',0.86],shape:empty,pitch:0.3,amp:0.058,html:'<p>Die Zeit mit dir vergeht so unglaublich schnell und trotzdem fühlt es sich an, als würden wir uns schon ewig kennen. Dein Lächeln und deine positive Art machen jeden Tag ein bisschen heller.</p>'},
   {label:'Hallo 2027',sweep:0.35,shape:year,pitch:0.08,amp:0.058,html:'<p>Auf unser 2027 und auf jeden Moment, den wir gemeinsam erleben dürfen.</p>'},
   {label:'Tag 1',tr:4,txt:1,sweep:0.7,pulse:0.022,shape:heart,pitch:0.1,amp:0.058,html:'<h2>Tag 1</h2><p>Ich freu mich auf jeden weiteren mit dir.</p>'},
   {label:'Gute Nacht',video:'mond',shape:empty,pitch:0.1,amp:0.058,html:'<p>Jeden Tag freu ich mich schon darauf, dass es Abend wird. Klingt vielleicht komisch, aber dann weiß ich, dass ich wieder mit dir reden kann.</p>'},
@@ -621,7 +621,7 @@ const filmSrc=n=>BLOB[n]||n;
 function deck(i){if(decks[i])return decks[i];const s=SL[i];if(!s||!s.video)return null;const d=document.createElement('div');d.className='deck gone';
   const a=document.createElement('video'),l=document.createElement('video');
   for(const [v,src,loop] of [[a,filmSrc(s.video+'-auf.mp4'),false],[l,filmSrc(s.video+'-loop.mp4'),true]]){v.muted=true;v.defaultMuted=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.playsInline=true;v.preload='auto';v.loop=loop;v.src=src}
-  l.className='loop';d.appendChild(l);d.appendChild(a);vidEl.appendChild(d);
+  l.className='loop';if(s.fit){d.style.setProperty('--dy',s.fit[0]);d.style.setProperty('--s',s.fit[1])}d.appendChild(l);d.appendChild(a);vidEl.appendChild(d);
   a.addEventListener('ended',()=>{l.currentTime=0;const p=l.play();if(p&&p.catch)p.catch(()=>{});
     const show=()=>{l.style.opacity=1;a.style.opacity=0;l.removeEventListener('playing',show)};l.addEventListener('playing',show)});
   return decks[i]={d,a,l}}
