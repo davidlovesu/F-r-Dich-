@@ -19,7 +19,7 @@ canvas{position:fixed;top:0;right:0;bottom:0;left:0;width:100%;height:100%;displ
 <style>
 #sky{position:fixed;top:0;right:0;bottom:0;left:0;overflow:hidden;pointer-events:none}
 #sky .lay{position:absolute;top:-60px;right:-60px;bottom:-60px;left:-60px;will-change:transform}
-#sky i{position:absolute;border-radius:50%;filter:blur(50px);opacity:.55;animation:drift 38s ease-in-out infinite alternate}
+#sky i{position:absolute;border-radius:50%;filter:blur(50px);opacity:.55}
 #sky i:nth-child(1){width:60vmax;height:60vmax;left:-20vmax;top:-10vmax;background:radial-gradient(circle,#7a1d5c,transparent 65%)}
 #sky i:nth-child(2){width:50vmax;height:50vmax;right:-18vmax;top:25vh;background:radial-gradient(circle,#4a1a6e,transparent 65%);animation-duration:46s;animation-delay:-12s}
 #sky i:nth-child(3){width:45vmax;height:45vmax;left:10vw;bottom:-20vmax;background:radial-gradient(circle,#a0306e,transparent 65%);opacity:.35;animation-duration:52s;animation-delay:-25s}
@@ -27,7 +27,7 @@ canvas{position:fixed;top:0;right:0;bottom:0;left:0;width:100%;height:100%;displ
 #sky b+b{background-size:260px 310px;background-position:90px 140px;animation-duration:7s;animation-delay:-3s;opacity:.5}
 #sky .aur{position:absolute;left:50%;top:38%;width:130vmax;height:130vmax;margin:-65vmax 0 0 -65vmax;border-radius:50%;
   background:conic-gradient(from 0deg,rgba(255,90,170,.0),rgba(255,90,170,.28),rgba(150,70,220,.05),rgba(255,140,200,.24),rgba(120,40,160,.0),rgba(255,90,170,.0));
-  filter:blur(70px);opacity:.7;animation:spin 140s linear infinite}
+  filter:blur(70px);opacity:.7}
 #sky b.big{background-image:radial-gradient(2px 2px at 20% 40%,#fff,transparent),radial-gradient(2.4px 2.4px at 80% 22%,#ffd6ec,transparent),radial-gradient(2px 2px at 60% 70%,#fff,transparent),radial-gradient(2.2px 2.2px at 35% 85%,#ffc8e6,transparent);background-size:520px 640px;animation:tw 3.4s ease-in-out infinite alternate;opacity:.9;filter:drop-shadow(0 0 3px #ff9fd0)}
 #sky .vig{position:absolute;top:0;right:0;bottom:0;left:0;background:radial-gradient(ellipse 85% 75% at 50% 42%,transparent 55%,rgba(5,2,8,.75) 100%)}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -36,7 +36,7 @@ canvas{position:fixed;top:0;right:0;bottom:0;left:0;width:100%;height:100%;displ
 </style>
 <div id="sky"><div id="skyB" class="lay"><em class="aur"></em><i></i><i></i><i></i></div><div id="skyA" class="lay"><b></b><b></b><b class="big"></b></div><div class="vig"></div></div>
 <style>
-#vid{position:fixed;top:-4%;left:-4%;width:108%;height:108%;pointer-events:none;will-change:transform}
+#vid{position:fixed;top:-7%;left:-7%;width:114%;height:114%;pointer-events:none;will-change:transform}
 #vid .deck{position:absolute;top:0;left:0;width:100%;height:100%;background:#000;transition:opacity 1.1s ease,transform 1.4s ease,filter 1.1s ease}
 #vid .deck.gone{opacity:0;transform:scale(1.04);filter:blur(6px)}
 #vid video{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:contain;object-position:50% 38%;background:transparent}
@@ -50,7 +50,7 @@ canvas{position:fixed;top:0;right:0;bottom:0;left:0;width:100%;height:100%;displ
 <canvas id="fx"></canvas>
 
 <style>
-#lbl{position:fixed;top:max(18px,env(safe-area-inset-top));left:0;right:0;text-align:center;font:600 11px/1 'Nunito',system-ui,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#9b8fa6;pointer-events:none;transition:opacity .7s}
+#lbl{position:fixed;z-index:3;top:max(16px,env(safe-area-inset-top));left:0;right:0;text-align:center;font:700 30px/1.1 'Caveat',cursive;color:#ffd3ea;text-shadow:0 0 14px rgba(255,105,180,.85),0 0 32px rgba(255,80,165,.45),0 1px 3px rgba(0,0,0,.7);pointer-events:none;transition:opacity .7s}
 #lbl.out{opacity:0}
 .spk{position:fixed;z-index:5;pointer-events:none;color:#ffc2e2;font-size:13px;text-shadow:0 0 8px #ff6fb5;transform:translate(-50%,-50%);animation:spk 1.1s cubic-bezier(.15,.7,.3,1) forwards}
 @keyframes spk{0%{opacity:1;transform:translate(-50%,-50%) scale(.4)}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy) + 26px)) scale(1) rotate(40deg)}}
@@ -92,13 +92,14 @@ canvas{position:fixed;top:0;right:0;bottom:0;left:0;width:100%;height:100%;displ
 #intro{position:fixed;top:0;right:0;bottom:0;left:0;display:-webkit-flex;display:flex;align-items:center;justify-content:center;text-align:center;background:radial-gradient(circle at 50% 46%,rgba(255,120,185,.38),rgba(170,30,110,.22) 40%,rgba(30,6,24,.5) 78%,rgba(7,4,10,.8));cursor:pointer;transition:opacity 1.4s}
 #intro p{margin:0;-webkit-clip-path:inset(-20% 100% -20% 0);clip-path:inset(-20% 100% -20% 0);animation:write 1.8s .3s cubic-bezier(.5,0,.3,1) forwards;font:700 clamp(52px,14vw,74px)/1 'Caveat',cursive;color:#fff;text-shadow:0 0 22px rgba(255,120,190,.95),0 0 64px rgba(255,70,160,.6)}
 #intro .nm{-webkit-clip-path:inset(-20% 100% -20% 0);clip-path:inset(-20% 100% -20% 0);animation:write 1.4s 1.7s cubic-bezier(.5,0,.3,1) forwards;display:block;margin-top:10px;font:500 clamp(28px,7.5vw,38px)/1 'Caveat',cursive;color:#ffd0e8;text-shadow:0 0 16px rgba(255,110,180,.8)}
+#intro em{display:block;max-width:19em;margin:14px auto 0;font:400 13px/1.45 'Nunito',system-ui,sans-serif;font-style:normal;color:rgba(255,217,236,.7);opacity:0;animation:fadeIn 1s 3.4s forwards}
 #intro small{display:block;margin-top:18px;font:15px/1.4 'Nunito',system-ui,sans-serif;color:#ffd9ec;animation:pulse 2.2s ease-in-out infinite}
 @keyframes pulse{50%{opacity:.35}}
 @keyframes write{to{-webkit-clip-path:inset(-20% -5% -20% 0);clip-path:inset(-20% -5% -20% 0)}}
 #intro small{opacity:0;animation:fadeIn 1s 3s forwards,pulse 2.2s 4s ease-in-out infinite}
 @keyframes fadeIn{to{opacity:1}}
 </style>
-<div id="intro" role="button" tabindex="0"><div><p>Für dich</p><b class="nm">mein Ангелочек</b><small>tippen zum Öffnen</small></div></div>
+<div id="intro" role="button" tabindex="0"><div><p>Für dich</p><b class="nm">mein Ангелочек</b><small id="go">einen Moment, alles wird geladen</small><em id="mhint"></em></div></div>
 
 <script>
 {
@@ -352,13 +353,13 @@ function intro0(){
 
 const SL=[
   {label:'',shape:intro0,pitch:0.15,amp:0.058},
-  {label:'Rosenstrauß · für Ангелочек',video:'strauss',shape:empty,pitch:0.3,amp:0.058,html:'<h2>Hey Ангелочек</h2><p>Echte Blumen hast du ja schon bekommen. Die hier verwelken aber nie, sie strahlen für dich, jeden Tag und sogar im Dunkeln.</p>'},
+  {label:'Rosenstrauß',video:'strauss',shape:empty,pitch:0.3,amp:0.058,html:'<h2>Hey Ангелочек</h2><p>Echte Blumen hast du ja schon bekommen. Die hier verwelken aber nie, sie strahlen für dich, jeden Tag und sogar im Dunkeln.</p>'},
   {label:'Kirschblüten',video:'kirsch',shape:empty,pitch:0.3,amp:0.058,html:'<p>Angefangen hat alles ganz unscheinbar auf Snapchat. Doch schon ab der ersten Nachricht war da diese Leichtigkeit beim Schreiben. Und das Lachen zwischen den Zeilen.</p>'},
   {label:'Lilien',video:'lilien',shape:empty,pitch:0.3,amp:0.058,html:'<p>Die Zeit mit dir vergeht so unglaublich schnell und trotzdem fühlt es sich an, als würden wir uns schon ewig kennen. Dein Lächeln und deine positive Art machen jeden Tag ein bisschen heller.</p>'},
-  {label:'Silvester · 2027',sweep:0.35,shape:year,pitch:0.08,amp:0.058,html:'<p>Auf unser 2027 und auf jeden Moment, den wir gemeinsam erleben dürfen.</p>'},
-  {label:'Herz',tr:4,txt:1,sweep:0.7,pulse:0.022,shape:heart,pitch:0.1,amp:0.058,html:'<h2>Tag 1</h2><p>Ich freu mich auf jeden weiteren mit dir.</p>'},
-  {label:'Gute Nacht · Discord',video:'mond',shape:empty,pitch:0.1,amp:0.058,html:'<p>Jeden Tag freu ich mich schon darauf, dass es Abend wird. Klingt vielleicht komisch, aber dann weiß ich, dass ich wieder mit dir reden kann.</p>'},
-  {label:'Rosen · für immer',video:'rosen',shape:empty,pitch:0.28,amp:0.058,html:'<h2>Für dich, mein Ангелочек</h2><p>Komm hierher zurück, wann immer du ein Lächeln brauchst.</p>'},
+  {label:'Hallo 2027',sweep:0.35,shape:year,pitch:0.08,amp:0.058,html:'<p>Auf unser 2027 und auf jeden Moment, den wir gemeinsam erleben dürfen.</p>'},
+  {label:'Tag 1',tr:4,txt:1,sweep:0.7,pulse:0.022,shape:heart,pitch:0.1,amp:0.058,html:'<h2>Tag 1</h2><p>Ich freu mich auf jeden weiteren mit dir.</p>'},
+  {label:'Gute Nacht',video:'mond',shape:empty,pitch:0.1,amp:0.058,html:'<p>Jeden Tag freu ich mich schon darauf, dass es Abend wird. Klingt vielleicht komisch, aber dann weiß ich, dass ich wieder mit dir reden kann.</p>'},
+  {label:'Für immer',video:'rosen',shape:empty,pitch:0.28,amp:0.058,html:'<h2>Für dich, mein Ангелочек</h2><p>Komm hierher zurück, wann immer du ein Lächeln brauchst.</p>'},
   {label:'Danke',sweep:0.4,shape:danke,pitch:0.06,amp:0.04,html:'<p>Danke, dass ich dich kennenlernen durfte. Ich freu mich auf alles, was wir noch zusammen erleben werden.</p><div class="sig"><span>Dein David</span></div>'}
 ];
 
@@ -595,9 +596,19 @@ bindPair(0,0);
 function words(el){let k=0;const walk=n=>{for(const c of [...n.childNodes]){if(c.nodeType===3){const f=document.createDocumentFragment();
   c.textContent.split(/(\s+)/).forEach(w=>{if(!w)return;if(/^\s+$/.test(w)){f.append(w);return}const sp=document.createElement('span');sp.className='w';sp.textContent=w;sp.style.animationDelay=(k++*55)+'ms';f.append(sp)});c.parentNode.replaceChild(f,c)}else walk(c)}};walk(el)}
 const vidEl=document.getElementById('vid'),decks={};let vidAt=-1e9;
+const BLOB={},goEl=document.getElementById('go');let firstReady=false;
+(function preloadFilms(){const names=[];SL.forEach(s=>{if(s.video)names.push(s.video+'-auf.mp4',s.video+'-loop.mp4')});let done=0;
+  const ready=()=>{if(firstReady)return;firstReady=true;goEl.textContent='tippen zum Öffnen'};
+  setTimeout(ready,12000);
+  const next=k=>{if(k>=names.length)return;const n=names[k];
+    fetch(n).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>{BLOB[n]=URL.createObjectURL(b)}).catch(()=>{}).then(()=>{done++;
+      if(!firstReady)goEl.textContent='einen Moment, alles wird geladen '+Math.round(done/names.length*100)+' %';
+      if(BLOB[names[0]]&&BLOB[names[1]]&&done>=Math.min(names.length,4))ready();if(done===names.length)ready();next(k+1)})};
+  next(0)})();
+const filmSrc=n=>BLOB[n]||n;
 function deck(i){if(decks[i])return decks[i];const s=SL[i];if(!s||!s.video)return null;const d=document.createElement('div');d.className='deck gone';
   const a=document.createElement('video'),l=document.createElement('video');
-  for(const [v,src,loop] of [[a,s.video+'-auf.mp4',false],[l,s.video+'-loop.mp4',true]]){v.muted=true;v.defaultMuted=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.playsInline=true;v.preload='auto';v.loop=loop;v.src=src}
+  for(const [v,src,loop] of [[a,filmSrc(s.video+'-auf.mp4'),false],[l,filmSrc(s.video+'-loop.mp4'),true]]){v.muted=true;v.defaultMuted=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.playsInline=true;v.preload='auto';v.loop=loop;v.src=src}
   l.className='loop';d.appendChild(l);d.appendChild(a);vidEl.appendChild(d);
   a.addEventListener('ended',()=>{l.currentTime=0;const p=l.play();if(p&&p.catch)p.catch(()=>{});
     const show=()=>{l.style.opacity=1;a.style.opacity=0;l.removeEventListener('playing',show)};l.addEventListener('playing',show)});
@@ -606,7 +617,7 @@ function showDeck(i,from){
   const o=decks[from];if(o&&from!==i){o.d.classList.add('gone');setTimeout(()=>{if(cur!==from){o.a.pause();o.l.pause()}},1300)}
   const D=deck(i);cv.classList.toggle('hide',!!D);
   if(D){vidAt=performance.now();D.a.style.opacity=1;D.l.style.opacity=0;D.l.pause();D.a.currentTime=0;D.d.classList.remove('gone');const p=D.a.play();if(p&&p.catch)p.catch(()=>{})}
-  deck(i+1)}
+  }
 function go(i){
   if(i<1||i>=SL.length||i===cur)return;
   const from=cur;pFrom=pitch;cur=i;mixT=reduce?1:0;bindPair(from,cur);showDeck(i,from);
@@ -623,7 +634,8 @@ function askMotion(){const ps=[];try{const M=window.DeviceMotionEvent,D=window.D
 function motionButton(){const D=window.DeviceOrientationEvent;if(!D||typeof D.requestPermission!=='function'||!('ontouchstart' in window)||performance.now()-tiltAt<2000||mb)return;mb=document.createElement('button');mb.textContent='✨ Bewegung aktivieren';
   mb.style.cssText="position:fixed;top:max(44px,calc(env(safe-area-inset-top) + 34px));left:50%;transform:translateX(-50%);padding:10px 16px;border-radius:999px;border:1px solid rgba(248,180,218,.45);background:rgba(40,10,32,.75);color:#f8b4da;font:600 14px 'Nunito',system-ui,sans-serif;backdrop-filter:blur(6px);cursor:pointer";
   mb.onclick=()=>{askMotion().then(()=>setTimeout(()=>{if(performance.now()-tiltAt<2000&&mb){mb.remove();mb=null}},800))};document.body.appendChild(mb);setTimeout(()=>{if(mb&&performance.now()-tiltAt<2000){mb.remove();mb=null}},400)}
-function open(){if(started)return;started=true;
+{const D=window.DeviceOrientationEvent,h=document.getElementById('mhint');if(h&&D&&typeof D.requestPermission==='function')h.textContent='Gleich fragt dein Handy, ob sich die Bilder mitbewegen dürfen, wenn du es kippst. Einfach erlauben.'}
+function open(){if(started||!firstReady)return;started=true;
   askMotion();setTimeout(motionButton,2500);
   intro.style.opacity=0;setTimeout(()=>intro.remove(),1500);setTimeout(()=>ui.classList.add('on'),1400);go(1)}
 intro.addEventListener('click',open);intro.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')open()});
@@ -654,7 +666,7 @@ const FS=[];for(let i=0;i<24;i++)FS.push({x:Math.random(),y:0.06+Math.random()*0
 const FM=[];for(let i=0;i<34;i++)FM.push({x:Math.random(),y:Math.random(),r:0.6+Math.random()*1.6,v:0.006+Math.random()*0.014,ph:Math.random()*6.28});
 let fxOn=false;
 function drawFx(t){const want=started&&!!SL[cur].video;if(want!==fxOn){fxOn=want;fx.style.opacity=want?1:0}
-  fx.style.transform=`translate3d(${(ty2*30).toFixed(2)}px,${(-tp2*30).toFixed(2)}px,0)`;
+  fx.style.transform=`translate3d(${(ty2*52).toFixed(2)}px,${(-tp2*52).toFixed(2)}px,0)`;
   if(!want&&fx.style.opacity==='0'&&performance.now()-vidAt>3000){fg.clearRect(0,0,FW,FH);return}
   fg.clearRect(0,0,FW,FH);fg.globalCompositeOperation='lighter';
   for(const q of FS){const a=Math.pow(Math.max(0,Math.sin(t*q.sp+q.ph)),8);if(a<0.02)continue;const x=q.x*FW,y=q.y*FH,arm=q.s*(0.5+0.5*a);
@@ -674,17 +686,17 @@ function frame(now){
   if(now-rrAt<500){const lk=Math.exp(-dt/1.6);AY=(AY+RATE[1]*dt)*lk;AX=(AX-RATE[0]*dt)*lk;tiltY=soft(AY/22);tiltP=soft(AX/22)}
   spring(SY,(tiltOn?tiltY:0)+dragY,dt);spring(SP,(tiltOn?tiltP:0)+dragP,dt);
   ty2=SY.x;tp2=SP.x;
-  yaw=-ty2*0.06;
-  sky1.style.transform=`translate3d(${(ty2*32).toFixed(2)}px,${(-tp2*32).toFixed(2)}px,0)`;
-  sky2.style.transform=`translate3d(${(ty2*14).toFixed(2)}px,${(-tp2*14).toFixed(2)}px,0)`;
+  yaw=-ty2*0.1;
+  sky1.style.transform=`translate3d(${(ty2*56).toFixed(2)}px,${(-tp2*56).toFixed(2)}px,0)`;
+  sky2.style.transform=`translate3d(${(ty2*26).toFixed(2)}px,${(-tp2*26).toFixed(2)}px,0)`;
   {const e=mixT*mixT*(3-2*mixT);pitch=mixT<1?pFrom+(s.pitch-pFrom)*e:pitch+(s.pitch-pitch)*Math.min(1,dt*1.8)}
-  vidEl.style.transform=`translate3d(${(ty2*12).toFixed(2)}px,${(-tp2*12).toFixed(2)}px,0)`;
+  vidEl.style.transform=`translate3d(${(ty2*26).toFixed(2)}px,${(-tp2*26).toFixed(2)}px,0)`;
   drawFx(t);
   if(SL[cur].video&&mixT>=1&&now-vidAt>1400){requestAnimationFrame(frame);return}
-  tpS=-tp2*0.06;
+  tpS=-tp2*0.1;
   const Y=yaw,P=pitch+tpS,cy=Math.cos(Y),sy=Math.sin(Y),cx=Math.cos(P),sx=Math.sin(P);
   const R=mul([1,0,0,0,0,cx,sx,0,0,-sx,cx,0,0,0,0,1],[cy,0,-sy,0,0,1,0,0,sy,0,cy,0,0,0,0,1]);
-  const MV=mul([1,0,0,0,0,1,0,0,0,0,1,0,ty2*0.2,0.05+tp2*0.2,-dist,1],R);
+  const MV=mul([1,0,0,0,0,1,0,0,0,0,1,0,ty2*0.3,0.05+tp2*0.3,-dist,1],R);
   gl.uniformMatrix4fv(U.uMV,false,MV);gl.uniformMatrix3fv(U.uNM,false,new Float32Array([R[0],R[1],R[2],R[4],R[5],R[6],R[8],R[9],R[10]]));
   gl.uniform1f(U.uMix,mixT);gl.uniform1f(U.uT,t);gl.uniform1f(U.uSweep,s.sweep||0);gl.uniform1f(U.uStyle,s.tr||3);{const A=SL[PAIR[0]],B=SL[PAIR[1]];if(A.ctr&&B.ctr){gl.uniform3fv(U.uCA,A.ctr);gl.uniform3fv(U.uCB,B.ctr);gl.uniform1f(U.uRA,A.rad);gl.uniform1f(U.uRB,B.rad)}}gl.uniform1f(U.uPulse,reduce?0:(s.pulse||0));
   if(POST){gl.bindFramebuffer(gl.FRAMEBUFFER,G.fS);gl.viewport(0,0,G.w,G.h)}
