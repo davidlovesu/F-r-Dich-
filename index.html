@@ -36,7 +36,7 @@ canvas{position:fixed;top:0;right:0;bottom:0;left:0;width:100%;height:100%;displ
 </style>
 <div id="sky"><div id="skyB" class="lay"><em class="aur"></em><i></i><i></i><i></i></div><div id="skyA" class="lay"><b></b><b></b><b class="big"></b></div><div class="vig"></div></div>
 <style>
-#vid{position:fixed;top:-7%;left:-7%;width:114%;height:114%;pointer-events:none;will-change:transform}
+#vid{position:fixed;top:-9%;left:-9%;width:118%;height:118%;pointer-events:none;will-change:transform}
 #vid .deck{position:absolute;top:0;left:0;width:100%;height:100%;background:#000;transition:opacity 1.1s ease,transform 1.4s ease,filter 1.1s ease}
 #vid .deck.gone{opacity:0;transform:scale(1.04);filter:blur(6px)}
 #vid video{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:contain;object-position:50% 38%;background:transparent}
@@ -75,18 +75,30 @@ canvas{position:fixed;top:0;right:0;bottom:0;left:0;width:100%;height:100%;displ
 #tx .sig{position:relative;display:inline-block;padding:14px 30px 10px;margin-top:2px;font:700 clamp(32px,8.5vw,40px)/1 'Caveat',cursive;color:var(--pink);text-shadow:0 0 18px rgba(255,110,180,.45)}
 #nav{display:flex;align-items:center;justify-content:center;margin-top:16px}
 #nav>*{margin:0 9px}
-#nav button{width:46px;height:46px;border-radius:50%;border:1px solid rgba(248,180,218,.35);background:rgba(255,255,255,.05);color:var(--pink);font:22px/1 system-ui;cursor:pointer}
+#nav{justify-content:space-between!important;max-width:300px;margin-left:auto!important;margin-right:auto!important}
+#nav button{width:52px;height:52px;border-radius:50%;border:1px solid rgba(255,190,225,.28);background:rgba(255,140,200,.08);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#ffd3ea;font:24px/1 system-ui;cursor:pointer;box-shadow:0 0 22px rgba(255,90,170,.18),inset 0 0 12px rgba(255,160,210,.08);transition:transform .2s,box-shadow .3s}
+#nav button:active{transform:scale(.92);box-shadow:0 0 30px rgba(255,90,170,.45)}
 #nav button:disabled{opacity:.25}
 #nav button:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
-#dots{display:flex}
+#dots{display:none}
 #dots i{margin:0 3.5px}
 #dots i{font:normal 11px/1 system-ui;color:#4a3a55;transition:color .5s,transform .5s,text-shadow .5s}
 #dots i.on{color:var(--pink);transform:scale(1.45);text-shadow:0 0 8px rgba(255,120,190,.9)}
-#hint{margin-top:10px;font:13px/1.3 'Nunito',system-ui,sans-serif;color:var(--mute)}
+#hint{margin-top:12px;font:12.5px/1.3 'Nunito',system-ui,sans-serif;letter-spacing:.02em;color:rgba(255,215,235,.55);transition:opacity 1.2s}
+#hint.off{opacity:0}
+#bar{position:fixed;z-index:4;top:max(12px,env(safe-area-inset-top));left:16px;right:16px;display:flex;opacity:0;transition:opacity 1.2s;pointer-events:none}
+#bar.on{opacity:1}
+#bar i{flex:1;height:3px;margin:0 2.5px;border-radius:3px;background:rgba(255,255,255,.16);overflow:hidden;position:relative}
+#bar i b{position:absolute;top:0;left:0;bottom:0;width:0;border-radius:3px;background:linear-gradient(90deg,#ff8cc6,#ffd3ea);box-shadow:0 0 8px rgba(255,120,190,.9)}
+#bar i.done b{width:100%}
+#bar i.on b{animation:barfill 4.6s cubic-bezier(.3,.1,.3,1) forwards}
+@keyframes barfill{from{width:0}to{width:100%}}
+#lbl{display:none!important}
 </style>
 <div id="ui"><div id="tx"></div>
 <div id="nav"><button id="prev" aria-label="Zurück">‹</button><div id="dots"></div><button id="next" aria-label="Weiter">›</button></div>
-<div id="hint">wischen · Handy kippen · mit dem Finger drehen</div></div>
+<div id="hint">wischen · Handy kippen</div></div>
+<div id="bar"></div>
 
 <style>
 #intro{position:fixed;top:0;right:0;bottom:0;left:0;display:-webkit-flex;display:flex;align-items:center;justify-content:center;text-align:center;background:radial-gradient(circle at 50% 46%,rgba(255,120,185,.38),rgba(170,30,110,.22) 40%,rgba(30,6,24,.5) 78%,rgba(7,4,10,.8));cursor:pointer;transition:opacity 1.4s}
@@ -353,7 +365,7 @@ function intro0(){
 
 const SL=[
   {label:'',shape:intro0,pitch:0.15,amp:0.058},
-  {label:'Rosenstrauß',video:'strauss',shape:empty,pitch:0.3,amp:0.058,html:'<h2>Hey Ангелочек</h2><p>Echte Blumen hast du ja schon bekommen. Die hier verwelken aber nie, sie strahlen für dich, jeden Tag und sogar im Dunkeln.</p>'},
+  {label:'Rosenstrauß',video:'strauss',shape:empty,pitch:0.3,amp:0.058,html:'<h2>Hey Ангелочек</h2><p>Ich weiß, du hast keine Lieblingsblumen. Aber du liebst Pink, also bekommst du die hier von mir. Und die verwelken nie, sie strahlen für dich, sogar im Dunkeln.</p>'},
   {label:'Kirschblüten',video:'kirsch',shape:empty,pitch:0.3,amp:0.058,html:'<p>Angefangen hat alles ganz unscheinbar auf Snapchat. Doch schon ab der ersten Nachricht war da diese Leichtigkeit beim Schreiben. Und das Lachen zwischen den Zeilen.</p>'},
   {label:'Lilien',video:'lilien',shape:empty,pitch:0.3,amp:0.058,html:'<p>Die Zeit mit dir vergeht so unglaublich schnell und trotzdem fühlt es sich an, als würden wir uns schon ewig kennen. Dein Lächeln und deine positive Art machen jeden Tag ein bisschen heller.</p>'},
   {label:'Hallo 2027',sweep:0.35,shape:year,pitch:0.08,amp:0.058,html:'<p>Auf unser 2027 und auf jeden Moment, den wir gemeinsam erleben dürfen.</p>'},
@@ -625,8 +637,11 @@ function go(i){
   setTimeout(()=>{tx.innerHTML=SL[cur].html;if(!reduce)words(tx);lbl.textContent=SL[cur].label;tx.classList.remove('out');lbl.classList.remove('out')},reduce?0:1800);
   prevB.disabled=cur<=1;nextB.textContent=cur===SL.length-1?'↺':'›';nextB.setAttribute('aria-label',cur===SL.length-1?'Nochmal ansehen':'Weiter');
   [...dotsEl.children].forEach((d,k)=>d.classList.toggle('on',k===cur-1));
+  [...barEl.children].forEach((d,k)=>{d.className=k<cur-1?'done':(k===cur-1?'on':'')});barEl.classList.add('on');
+  if(++moves>2)document.getElementById('hint').classList.add('off');
 }
 dotsEl.innerHTML=SL.slice(1).map(()=>'<i>♥</i>').join('');
+const barEl=document.getElementById('bar');let moves=0;barEl.innerHTML=SL.slice(1).map(()=>'<i><b></b></i>').join('');
 prevB.onclick=()=>go(cur-1);nextB.onclick=()=>go(cur===SL.length-1?1:cur+1);
 addEventListener('keydown',e=>{if(!started)return;if(e.key==='ArrowRight')nextB.click();if(e.key==='ArrowLeft')go(cur-1)});
 let mb=null;
@@ -686,17 +701,17 @@ function frame(now){
   if(now-rrAt<500){const lk=Math.exp(-dt/1.6);AY=(AY+RATE[1]*dt)*lk;AX=(AX-RATE[0]*dt)*lk;tiltY=soft(AY/22);tiltP=soft(AX/22)}
   spring(SY,(tiltOn?tiltY:0)+dragY,dt);spring(SP,(tiltOn?tiltP:0)+dragP,dt);
   ty2=SY.x;tp2=SP.x;
-  yaw=-ty2*0.1;
+  yaw=-ty2*0.17;
   sky1.style.transform=`translate3d(${(ty2*56).toFixed(2)}px,${(-tp2*56).toFixed(2)}px,0)`;
   sky2.style.transform=`translate3d(${(ty2*26).toFixed(2)}px,${(-tp2*26).toFixed(2)}px,0)`;
   {const e=mixT*mixT*(3-2*mixT);pitch=mixT<1?pFrom+(s.pitch-pFrom)*e:pitch+(s.pitch-pitch)*Math.min(1,dt*1.8)}
-  vidEl.style.transform=`translate3d(${(ty2*26).toFixed(2)}px,${(-tp2*26).toFixed(2)}px,0)`;
+  vidEl.style.transform=`perspective(1100px) translate3d(${(ty2*34).toFixed(2)}px,${(-tp2*34).toFixed(2)}px,0) rotateY(${(ty2*7).toFixed(2)}deg) rotateX(${(tp2*6).toFixed(2)}deg)`;
   drawFx(t);
   if(SL[cur].video&&mixT>=1&&now-vidAt>1400){requestAnimationFrame(frame);return}
-  tpS=-tp2*0.1;
+  tpS=-tp2*0.15;
   const Y=yaw,P=pitch+tpS,cy=Math.cos(Y),sy=Math.sin(Y),cx=Math.cos(P),sx=Math.sin(P);
   const R=mul([1,0,0,0,0,cx,sx,0,0,-sx,cx,0,0,0,0,1],[cy,0,-sy,0,0,1,0,0,sy,0,cy,0,0,0,0,1]);
-  const MV=mul([1,0,0,0,0,1,0,0,0,0,1,0,ty2*0.3,0.05+tp2*0.3,-dist,1],R);
+  const MV=mul([1,0,0,0,0,1,0,0,0,0,1,0,ty2*0.42,0.05+tp2*0.42,-dist,1],R);
   gl.uniformMatrix4fv(U.uMV,false,MV);gl.uniformMatrix3fv(U.uNM,false,new Float32Array([R[0],R[1],R[2],R[4],R[5],R[6],R[8],R[9],R[10]]));
   gl.uniform1f(U.uMix,mixT);gl.uniform1f(U.uT,t);gl.uniform1f(U.uSweep,s.sweep||0);gl.uniform1f(U.uStyle,s.tr||3);{const A=SL[PAIR[0]],B=SL[PAIR[1]];if(A.ctr&&B.ctr){gl.uniform3fv(U.uCA,A.ctr);gl.uniform3fv(U.uCB,B.ctr);gl.uniform1f(U.uRA,A.rad);gl.uniform1f(U.uRB,B.rad)}}gl.uniform1f(U.uPulse,reduce?0:(s.pulse||0));
   if(POST){gl.bindFramebuffer(gl.FRAMEBUFFER,G.fS);gl.viewport(0,0,G.w,G.h)}
